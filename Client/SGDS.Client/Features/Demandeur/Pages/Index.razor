@@ -1,0 +1,43 @@
+
+@page "/demandeurs"
+
+@using SGDS.Client.Features.Demandeur.Components
+
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge"
+              Class="mt-6">
+
+
+    <MudStack Spacing="3">
+
+
+        <MudPaper Elevation="2"
+                  Class="pa-4">
+
+
+            <MudText Typo="Typo.h5">
+
+                Gestion des demandeurs de sang
+
+            </MudText>
+
+
+            <MudText Typo="Typo.body2"
+                     Color="Color.Secondary">
+
+                Consultation et suivi des demandeurs transfusionnelles
+
+            </MudText>
+
+
+        </MudPaper>
+
+
+
+        <DemandeurTable />
+
+
+    </MudStack>
+
+
+</MudContainer>

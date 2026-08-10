@@ -1,0 +1,8 @@
+{
+  "SGDS.Client, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Client\/SGDS.Client",
+  "SGDS.Server.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Server\/SGDS.Server.API",
+  "SGDS.Server.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Server\/SGDS.Server.Application",
+  "SGDS.Server.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Server\/SGDS.Server.Domain",
+  "SGDS.Server.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Server\/SGDS.Server.Infrastructure",
+  "SGDS.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/home\/poseidon\/All_.NET_Projects\/SGDS\/Shared\/SGDS.Shared"
+}

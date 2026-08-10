@@ -1,0 +1,12 @@
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/bin/Debug/net10.0/SGDS.Shared.deps.json
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/bin/Debug/net10.0/SGDS.Shared.dll
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/bin/Debug/net10.0/SGDS.Shared.pdb
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.AssemblyInfoInputs.cache
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.AssemblyInfo.cs
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.csproj.CoreCompileInputs.cache
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.sourcelink.json
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.dll
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/refint/SGDS.Shared.dll
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/SGDS.Shared.pdb
+/home/poseidon/All_.NET_Projects/SGDS/Shared/SGDS.Shared/obj/Debug/net10.0/ref/SGDS.Shared.dll

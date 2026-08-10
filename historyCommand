@@ -1,0 +1,1000 @@
+ 1014  cd All_.NET_Projects/
+ 1015  cd SGDS
+ 1016  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1017  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1018  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1019  # S'il est vide ou absent, recréons la migration maintenant
+ 1020  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1021  # 2. Forcer la mise à jour de la base de données
+ 1022  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1023  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1024  dotnet ef migrations add UpdateDonComposition --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1025  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1026  # S'il est vide ou absent, recréons la migration maintenant
+ 1027  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1028  # 2. Forcer la mise à jour de la base de données
+ 1029  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1030  dotnet build Server/SGDS.Server.API
+ 1031  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1032  dotnet build Server/SGDS.Server.API
+ 1033  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1034  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1035  # S'il est vide ou absent, recréons la migration maintenant
+ 1036  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1037  # 2. Forcer la mise à jour de la base de données
+ 1038  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1039  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1040  # S'il est vide ou absent, recréons la migration maintenant
+ 1041  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1042  # 2. Forcer la mise à jour de la base de données
+ 1043  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1044  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1045  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1046  # S'il est vide ou absent, recréons la migration maintenant
+ 1047  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1048  # 2. Forcer la mise à jour de la base de données
+ 1049  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1050  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1051  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1052  # S'il est vide ou absent, recréons la migration maintenant
+ 1053  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1054  # 2. Forcer la mise à jour de la base de données
+ 1055  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1056  # Suppression des migrations générées précédemment
+ 1057  rm -rf Server/SGDS.Server.Infrastructure/Migrations
+ 1058  # Nettoyage des binaires
+ 1059  dotnet clean
+ 1060  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1061  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1062  # S'il est vide ou absent, recréons la migration maintenant
+ 1063  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1064  # 2. Forcer la mise à jour de la base de données
+ 1065  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1066  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1067  glances
+ 1068  cd All_.NET_Projects/
+ 1069  cd SGDS
+ 1070  cd ..
+ 1071  git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+ 1072  git clone https://github.com/Leonxlnx/taste-skill.git
+ 1073  git clone https://github.com/anthropics/skills.git
+ 1074  git clone https://github.com/QuasarGalactic/build-your-own-x.git
+ 1075  git clone https://github.com/public-apis/public-apis.git
+ 1076  git clone https://github.com/nilbuild/developer-roadmap.git
+ 1077  clear
+ 1078  cd SGDS
+ 1079  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1080  rm -rf Server/SGDS.Server.Infrastructure/Migrations
+ 1081  dotnet clean
+ 1082  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1083  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1084  rm -rf Server/SGDS.Server.Infrastructure/Migrations
+ 1085  dotnet clean
+ 1086  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1087  rm -rf Server/SGDS.Server.Infrastructure/Migrations
+ 1088  dotnet clean
+ 1089  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1090  rm -rf Server/SGDS.Server.Infrastructure/Migrations
+ 1091  dotnet clean
+ 1092  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1093  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1094  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1095  glances
+ 1096  cd All_.NET_Projects/
+ 1097  cd SGDS
+ 1098  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1099  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1100  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1101  cd Server/
+ 1102  grep -R "TypeOrganisation" Server/
+ 1103  cd ..
+ 1104  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1105  dotnet restore
+ 1106  dotnet clean
+ 1107  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1108  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1109  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1110  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1111  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1112  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1113  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1114  # S'il est vide ou absent, recréons la migration maintenant
+ 1115  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1116  # 2. Forcer la mise à jour de la base de données
+ 1117  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1118  sudo -u postgres psql -d sgds_db
+ 1119  cd All_.NET_Projects/
+ 1120  cd SGDS
+ 1121  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1122  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1123  # S'il est vide ou absent, recréons la migration maintenant
+ 1124  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1125  # 2. Forcer la mise à jour de la base de données
+ 1126  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1127  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1128  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1129  # S'il est vide ou absent, recréons la migration maintenant
+ 1130  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1131  # 2. Forcer la mise à jour de la base de données
+ 1132  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1133  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1134  # S'il est vide ou absent, recréons la migration maintenant
+ 1135  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1136  # 2. Forcer la mise à jour de la base de données
+ 1137  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1138  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1139  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1140  # S'il est vide ou absent, recréons la migration maintenant
+ 1141  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1142  # 2. Forcer la mise à jour de la base de données
+ 1143  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1144  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1145  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1146  # S'il est vide ou absent, recréons la migration maintenant
+ 1147  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1148  # 2. Forcer la mise à jour de la base de données
+ 1149  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1150  glances
+ 1151  cmatrix
+ 1152  cd ~/All_.NET_Projects/SGDS
+ 1153  code .
+ 1154  cd All_.NET_Projects/
+ 1155  cd SGDS
+ 1156  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1157  grep -R "class TypeCentreTransfusion\|record TypeCentreTransfusion" -n .
+ 1158  dotnet list Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj reference
+ 1159  find . -name "*.csproj" -exec dotnet list {} reference \;
+ 1160  dotnet add Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj reference Shared/SGDS.Shared/SGDS.Shared.csproj
+ 1161  dotnet list Client/SGDS.Client/SGDS.Client.csproj reference
+ 1162  find . -name "*.csproj" -exec dotnet list {} reference \;
+ 1163  dotnet list Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference
+ 1164  dotnet clean
+ 1165  dotnet restore
+ 1166  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1167  cd Server/
+ 1168  cd SGDS.Server.Infrastructure/
+ 1169  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1170  cd ..
+ 1171  grep -R "class TypeCentreTransfusion\|record TypeCentreTransfusion" -n .
+ 1172  cd ..
+ 1173  grep -R "class TypeCentreTransfusion\|record TypeCentreTransfusion" -n .
+ 1174  dotnet build Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj
+ 1175  sudo -u postgres psql -d sgds_db
+ 1176  Ctrl + Shift + P
+ 1177  cd All_.NET_Projects/
+ 1178  cd SGDS
+ 1179  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1180  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1181  # S'il est vide ou absent, recréons la migration maintenant
+ 1182  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1183  # 2. Forcer la mise à jour de la base de données
+ 1184  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1185  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1186  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1187  # S'il est vide ou absent, recréons la migration maintenant
+ 1188  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1189  # 2. Forcer la mise à jour de la base de données
+ 1190  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1191  grep -R "Demande" -n Server/SGDS.Server.Domain/Identite
+ 1192  grep -R "Demandeur" -n Server/SGDS.Server.Infrastructure
+ 1193  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1194  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1195  # S'il est vide ou absent, recréons la migration maintenant
+ 1196  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1197  # 2. Forcer la mise à jour de la base de données
+ 1198  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1199  grep -R "HasOne.*Demandeur\|HasMany.*Demande\|WithOne.*Demandeur" -n Server/SGDS.Server.Infrastructure
+ 1200  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1201  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1202  # S'il est vide ou absent, recréons la migration maintenant
+ 1203  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1204  # 2. Forcer la mise à jour de la base de données
+ 1205  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1206  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1207  # 1. Vérifier si le dossier Migrations existe dans Server/SGDS.Server.Infrastructure
+ 1208  # S'il est vide ou absent, recréons la migration maintenant
+ 1209  dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1210  # 2. Forcer la mise à jour de la base de données
+ 1211  dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+ 1212  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1213  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} +
+ 1214  dotnet clean
+ 1215  dotnet build
+ 1216  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1217  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1218  cd ..
+ 1219  cd SGDS.Server.Client
+ 1220  cd Client
+ 1221  cd SGDS.Server.Client
+ 1222  ls -F
+ 1223  cd SGDS.Client
+ 1224  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1225  dotnet run
+ 1226  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1227  dotnet run
+ 1228  cd SGDS.Server.API
+ 1229  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1230  dotnet run
+ 1231  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1232  dotnet run
+ 1233  sudo apt-get update
+ 1234  sudo apt-get upgrade
+ 1235  sudo apt-get update
+ 1236  sudo apt-get upgrade
+ 1237  sudo apt-get update
+ 1238  sudo apt-get upgrade
+ 1239  sudo apt-get full-upgrade
+ 1240  sudo apt-get update
+ 1241  sudo apt-get full-upgrade
+ 1242  sudo apt-get update
+ 1243  sudo apt-get full-upgrade
+ 1244  sudo apt-get update
+ 1245  cd ~/All_.NET_Projects/SGDS
+ 1246  touch Shared/SGDS.Shared/DTOs/Dashboard/GroupeSanguinStatDto.cs
+ 1247  touch Shared/SGDS.Shared/DTOs/Dashboard/EvolutionMensuelleDto.cs
+ 1248  touch Shared/SGDS.Shared/DTOs/Dashboard/DerniereDemandeDto.cs
+ 1249  cd All_.NET_Projects/
+ 1250  cd SGDS
+ 1251  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1252  tree -L 3 SGDS
+ 1253  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1254  find Server/SGDS.Server.Application/Features/Dashboard -name ".keep.cs" -delete
+ 1255  find Server/SGDS.Server.Application/Features/Dashboard -name "*.cs"
+ 1256  find Server/SGDS.Server.Application/Interfaces -name "*Dashboard*"
+ 1257  rm Server/SGDS.Server.Application/Interfaces/IDemandeDashboardRepository.cs
+ 1258  find Server/SGDS.Server.Application/Features/Dashboard -name "*.cs"
+ 1259  nano fix_dashboard_dto_namespaces.sh
+ 1260  chmod +x fix_dashboard_dto_namespaces.sh
+ 1261  ./fix_dashboard_dto_namespaces.sh
+ 1262  find Shared/SGDS.Shared/DTOs/Dashboard -name "*.cs" -exec grep -H "namespace" {} \;
+ 1263  find Server/SGDS.Server.Application/Interfaces -name "*Dashboard*"
+ 1264  rm Server/SGDS.Server.Application/Interfaces/IDDashboardDemandeRepository.cs
+ 1265  rm Server/SGDS.Server.Application/Interfaces/IDashboardDemandeRepository.cs
+ 1266  find Server/SGDS.Server.Application/Interfaces -name "*Dashboard*"
+ 1267  find Server/SGDS.Server.Application/Interfaces/Dashboard -name "*.cs" -exec grep -H "namespace" {} \;
+ 1268  find Server/SGDS.Server.Application/Features/Dashboard -name "*.cs"
+ 1269  nano create_dashboard_infrastructure_structure.sh
+ 1270  chmod +x create_dashboard_infrastructure_structure.sh
+ 1271  ./create_dashboard_infrastructure_structure.sh
+ 1272  nano create_dashboard_repositories.sh
+ 1273  chmod +x create_dashboard_repositories.sh
+ 1274  ./create_dashboard_repositories.sh
+ 1275  find Server/SGDS.Server.Infrastructure/Persistence/Repositories/Dashboard -name "*.cs" -exec grep -H "namespace" {} \;
+ 1276  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1277  grep -R "namespace" Server/SGDS.Server.Application/Features/Inscription -n
+ 1278  nano fix_inscription_namespace.sh
+ 1279  chmod +x fix_inscription_namespace.sh
+ 1280  ./fix_inscription_namespace.sh
+ 1281  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} +
+ 1282  dotnet clean
+ 1283  dotnet build
+ 1284  rm Server/SGDS.Server.Infrastructure/Persistence/Repositories/DashboardDemandeRepository.cs
+ 1285  cat Server/SGDS.Server.Application/Interfaces/Dashboard/IDashboardGlobalRepository.cs
+ 1286  for f in Server/SGDS.Server.Application/Interfaces/Dashboard/*.cs; do  echo "================================";  echo $f;  cat $f; done
+ 1287  nano implement_dashboard_repositories.sh
+ 1288  chmod +x implement_dashboard_repositories.sh
+ 1289  ./implement_dashboard_repositories.sh
+ 1290  find Server/SGDS.Server.Infrastructure/Persistence/Repositories/Dashboard -name "*.cs" -exec grep -H "class Dashboard" {} \;
+ 1291  find Server/SGDS.Server.Infrastructure/Persistence/Repositories/Dashboard -name "*.cs" -exec grep -H "GetDashboardAsync" {} \;
+ 1292  find Server/SGDS.Server.Infrastructure -name "*.cs" | grep -i dependency
+ 1293  cat Server/SGDS.Server.Infrastructure/DependencyInjection.cs
+ 1294  grep -R "AddScoped<IDashboard" Server/SGDS.Server.Infrastructure/DependencyInjection.cs
+ 1295  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} +
+ 1296  dotnet clean
+ 1297  dotnet build
+ 1298  nano Shared/SGDS.Shared/DTOs/Dashboard/DashboardDto.cs
+ 1299  grep -R "Features.Inscriptions" Server/SGDS.Server.API -n
+ 1300  grep -R "CreateDonDesangCommand" Server -n
+ 1301  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1302  nl -ba Server/SGDS.Server.API/Program.cs | head -80
+ 1303  grep -R "namespace" Server/SGDS.Server.Application/Features/Dashboard/Demande
+ 1304  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1305  cd Server/
+ 1306  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1307  cd ..
+ 1308  cd SGDS.Server
+ 1309  cd Server/
+ 1310  cd SGDS.Server
+ 1311  ls 
+ 1312  cd SGDS.Server.Domain
+ 1313  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1314  cd SGDS.Server.Application
+ 1315  cd ..
+ 1316  cd SGDS.Server.Application
+ 1317  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1318  cd ..
+ 1319  cd SGDS.Server.Infrastructure/
+ 1320  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1321  cd ..
+ 1322  cd SGDS.Server.API/
+ 1323  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1324  cd ..
+ 1325  nl -ba Controllers/DashboardDemandeController.cs | head -20
+ 1326  cat Controllers/DashboardDemandeController.cs
+ 1327  cat Server/SGDS.Server.API/Controllers/DashboardDemandeController.cs
+ 1328  nano Server/SGDS.Server.API/Controllers/DashboardDemandeController.cs
+ 1329  cd SGDS.Server.API/
+ 1330  cd Server
+ 1331  cd SGDS.Server.API/
+ 1332  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1333  cd ..
+ 1334  find Server/SGDS.Server.Application -name "*DemandeDashboard*"
+ 1335  rm Server/SGDS.Server.Application/Interfaces/IDemandeDashboardRepository.cs
+ 1336  cd Server
+ 1337  cd SGDS.Server.API/
+ 1338  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1339  glances
+ 1340  tree -L 3 SGDS
+ 1341  clear
+ 1342  tree -L 3 SGDS
+ 1343  cd All_.NET_Projects/
+ 1344  tree -L 3 SGDS
+ 1345  nano Client/SGDS.Client/Services/DashboardService.cs
+ 1346  find Server/SGDS.Server.API/Controllers -name "*.cs"
+ 1347  curl http://localhost:yyyy/api/dashboard
+ 1348  curl http://localhost:5276/api/dashboard
+ 1349  GET http://localhost:5276/api/dashboard
+ 1350  cd All_.NET_Projects/
+ 1351  cd SGDS
+ 1352  tree -L 3 SGDS
+ 1353  cd 
+ 1354  tree -L 3 SGDS
+ 1355  dc All_.NET_Projects
+ 1356  cd All_.NET_Projects
+ 1357  cd SGDS
+ 1358  tree -L 3 SGDS
+ 1359  cd SGDS.Server.API/
+ 1360  cd Server
+ 1361  cd SGDS.Server.Domain
+ 1362  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1363  cd ..
+ 1364  cd SGDS.Server.Application/
+ 1365  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1366  cd ..
+ 1367  cd SGDS.Server.Infrastructure/
+ 1368  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1369  cd ..
+ 1370  cd SGDS.Server.API
+ 1371  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1372  cd ..
+ 1373  cd Shared/SGDS.Shared
+ 1374  dotnet clean
+ 1375  dotnet build
+ 1376  cd ..
+ 1377  find Server/SGDS.Server.API/Controllers -name "*.cs"
+ 1378  nano Server/SGDS.Server.API/Controllers/DashboardController.cs
+ 1379  find Server/SGDS.Server.Application/Features/Dashboard -name "*Query.cs"
+ 1380  find Shared/SGDS.Shared/DTOs/Dashboard -name "*.cs"
+ 1381  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/DashboardGlobalDto.cs
+ 1382  cat Shared/SGDS.Shared/DTOs/Dashboard/Demande/DashboardDemandeDto.cs
+ 1383  nano Shared/SGDS.Shared/DTOs/Dashboard/Demande/DashboardDemandeDto.cs
+ 1384  cat Shared/SGDS.Shared/DTOs/Dashboard/Donneur/DashboardDonneurDto.cs
+ 1385  nano Shared/SGDS.Shared/DTOs/Dashboard/Donneur/DashboardDonneurDto.cs
+ 1386  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1387  cat Client/SGDS.Client/Services/DashboardService.cs
+ 1388  nano Client/SGDS.Client/Features/Dashboard/Dashboard.razor
+ 1389  grep -R "namespace SGDS.Client.Services" Client/SGDS.Client -n
+ 1390  head -20 Client/SGDS.Client/Features/Dashboard/Dashboard.razor
+ 1391  cd Client/SGDS.Client
+ 1392  dotnet build -v:detailed | grep DashboardService
+ 1393  cd ..
+ 1394  cd Client/SGDS.Client
+ 1395  grep -n "DashboardService.cs" SGDS.Client.csproj
+ 1396  cat SGDS.Client.csproj
+ 1397  cd ..
+ 1398  find . -name DashboardService.cs
+ 1399  cat Program.cs
+ 1400  cat _Imports.razor
+ 1401  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1402  cat Shared/SGDS.Shared/DTOs/Dashboard/DashboardDto.cs
+ 1403  cat Shared/SGDS.Shared/DTOs/Dashboard/Demande/DashboardDemandeDto.cs
+ 1404  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/DashboardGlobalDto.cs
+ 1405  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1406  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/GroupeSanguinStatDto.cs
+ 1407  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1408  cat Shared/SGDS.Shared/DTOs/Dashboard/Donneur/DashboardDonneurDto.cs
+ 1409  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/EvolutionMensuelleDto.cs
+ 1410  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1411  find . -name "GroupeSanguinStatDto.cs" -print
+ 1412  nl -ba Client/SGDS.Client/Features/Dashboard/Dashboard.razor | sed -n '245,260p'
+ 1413  strings Shared/SGDS.Shared/bin/Debug/net10.0/SGDS.Shared.dll | grep -E "Quantite|Nombre"
+ 1414  cat Client/SGDS.Client/SGDS.Client.csproj | grep ProjectReference -A2
+ 1415  cd ~/All_.NET_Projects/SGDS
+ 1416  rm -rf Client/SGDS.Client/bin
+ 1417  rm -rf Client/SGDS.Client/obj
+ 1418  rm -rf Shared/SGDS.Shared/bin
+ 1419  rm -rf Shared/SGDS.Shared/obj
+ 1420  dotnet build Shared/SGDS.Shared/SGDS.Shared.csproj
+ 1421  dotnet build Client/SGDS.Client/SGDS.Client.csproj -v:minimal
+ 1422  cd ~/All_.NET_Projects/SGDS
+ 1423  rm -rf Client/SGDS.Client/obj
+ 1424  rm -rf Client/SGDS.Client/bin
+ 1425  dotnet restore Client/SGDS.Client/SGDS.Client.csproj
+ 1426  grep -R "GroupeSanguinStatDto" Client/SGDS.Client/obj -n
+ 1427  grep -R "class GroupeSanguinStatDto" . -n
+ 1428  rm Shared/SGDS.Shared/Models/DashboardDto.cs
+ 1429  rm -rf Client/SGDS.Client/bin
+ 1430  rm -rf Client/SGDS.Client/obj
+ 1431  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1432  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/DashboardGlobalDto.cs
+ 1433  nl -ba Shared/SGDS.Shared/Models/DashboardDto.cs | sed -n '1,80p'
+ 1434  grep -R "class GroupeSanguinStatDto" . -n
+ 1435  grep -n "DashboardDto" Client/SGDS.Client/Features/Dashboard/Dashboard.razor
+ 1436  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1437  grep -R "GroupeSanguinStatDto" . -n
+ 1438  strings Shared/SGDS.Shared/bin/Debug/net10.0/SGDS.Shared.dll | grep Groupe
+ 1439  cat Shared/SGDS.Shared/DTOs/Dashboard/Global/GroupeSanguinStatDto.cs
+ 1440  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1441  dotnet clean
+ 1442  dotnet restore
+ 1443  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1444  GET http://localhost:5276/api/dashboard
+ 1445  grep -R "DashboardDto" Server -n
+ 1446  find Server/SGDS.Server.Application -path "*Dashboard*" -type f
+ 1447  cat Server/SGDS.Server.Application/Features/Dashboard/Donneur/Queries/GetDashboardDonneurQueryHandler.cs
+ 1448  cat Server/SGDS.Server.Application/Interfaces/Dashboard/IDashboardDonneurRepository.cs
+ 1449  GET http://localhost:5276/api/dashboard
+ 1450  find Server/SGDS.Server.Infrastructure -type f | grep Dashboard
+ 1451  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1452  dotnet clean
+ 1453  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1454  glances
+ 1455  cat _Imports.razor
+ 1456  cd SGDS.Client/
+ 1457  cat _Imports.razor
+ 1458  nano _Imports.razor
+ 1459  cd SGDS.Server.API/
+ 1460  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1461  dotnet run
+ 1462  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1463  dotnet run
+ 1464  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1465  dotnet run
+ 1466  glances
+ 1467  cd All_.NET_Projects/
+ 1468  cd SGDS
+ 1469  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1470  grep -R "DbSet" Server/SGDS.Server.Infrastructure -n
+ 1471  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1472  grep -R "NombreDemandeurs" . -n
+ 1473  grep -R "_context.Personnes" Server -n
+ 1474  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} +
+ 1475  dotnet clean
+ 1476  dotnet build
+ 1477  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1478  dotnet clean
+ 1479  dotnet restore
+ 1480  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1481  cat Shared/SGDS.Shared/DTOs/Dashboard/Demande/DashboardDemandeDto.cs
+ 1482  find Server/SGDS.Server.Domain -name "Demande.cs" -print
+ 1483  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1484  cat Server/SGDS.Server.Domain/Domain/Transfusion/Entities/Demande.cs
+ 1485  cd All_.NET_Projects/
+ 1486  cd SGDS
+ 1487  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1488  dotnet clean
+ 1489  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1490  dotnet clean
+ 1491  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1492  dotnet clean
+ 1493  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1494  curl http://localhost:5276/api/dashboard
+ 1495  cat Client/SGDS.Client/Services/DashboardService.cs
+ 1496  dotnet clean
+ 1497  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1498  pkill -9 dotnet
+ 1499  ps aux | grep dotnet
+ 1500  grep -R "interface IBaseService" .
+ 1501  pkill -f Microsoft.CodeAnalysis.LanguageServer
+ 1502  pkill -f VBCSCompiler
+ 1503  find . -type d \( -name bin -o -name obj \) -exec rm -rf {} +
+ 1504  dotnet restore
+ 1505  dotnet build
+ 1506  cd ~/All_.NET_Projects/SGDS
+ 1507  grep -R "class BaseService" .
+ 1508  cd ~/All_.NET_Projects/SGDS
+ 1509  head -20 Client/SGDS.Client/Services/BaseService.cs
+ 1510  dotnet clean
+ 1511  dotnet restore
+ 1512  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1513  glances
+ 1514  cd SGDS.Server.API
+ 1515  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1516  dotnet run
+ 1517  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1518  dotnet run
+ 1519  cd SGDS.Client
+ 1520  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1521  dotnet clean
+ 1522  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1523  dotnet run
+ 1524  dotnet clean
+ 1525  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1526  dotnet run
+ 1527  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1528  dotnet clean
+ 1529  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1530  dotnet clean
+ 1531  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1532  dotnet clean
+ 1533  dotnet restore
+ 1534  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1535  dotnet clean
+ 1536  dotnet restore
+ 1537  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1538  dotnet run
+ 1539  cd All_.NET_Projects/
+ 1540  cs SGDS
+ 1541  cd SGDS
+ 1542  cd Shared/
+ 1543  ls
+ 1544  cd SGDS.Shared/
+ 1545  cd DTOs/
+ 1546  ls
+ 1547  cd Dashboard
+ 1548  ls
+ 1549  cd Demande/
+ 1550  find . -name *.cs*
+ 1551  find . -name *".cs"*
+ 1552  find . -name ".cs"
+ 1553  find . -name *'.cs'*
+ 1554  find . -name "*.cs"
+ 1555  cd
+ 1556  sudo -u postgres psql -d sgds_db
+ 1557  cd All_.NET_Projects/
+ 1558  cd SGDS
+ 1559  ls Shared/SGDS.Shared/DTOs/Dashboard/Global
+ 1560  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1561  find Shared/SGDS.Shared/DTOs/Dashboard -name "*.cs"
+ 1562  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1563  dotnet clean
+ 1564  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1565  cd ~/All_.NET_Projects/SGDS
+ 1566  dotnet msbuild Shared/SGDS.Shared/SGDS.Shared.csproj /t:Compile /v:minimal | grep GroupeSanguin
+ 1567  cd ~/All_.NET_Projects/SGDS
+ 1568  dotnet msbuild Shared/SGDS.Shared/SGDS.Shared.csproj /pp:expanded.xml
+ 1569  grep -n "GroupeSanguinGlobalStatDto" expanded.xml
+ 1570  cat Shared/SGDS.Shared/SGDS.Shared.csproj
+ 1571  cd ~/All_.NET_Projects/SGDS
+ 1572  dotnet msbuild Shared/SGDS.Shared/SGDS.Shared.csproj /t:CoreCompile /v:diag > build.log
+ 1573  grep -n "GroupeSanguinGlobalStatDto.cs" build.log
+ 1574  cd ~/All_.NET_Projects/SGDS
+ 1575  pkill -f VBCSCompiler
+ 1576  pkill -f Microsoft.CodeAnalysis.LanguageServer
+ 1577  find . -type d \( -name bin -o -name obj \) -exec rm -rf {} +
+ 1578  dotnet restore
+ 1579  dotnet build
+ 1580  mkdir -p Shared/SGDS.Shared/DTOs/Dashboard/Common
+ 1581  mv Shared/SGDS.Shared/DTOs/Dashboard/Global/GroupeSanguinGlobalStatDto.cs Shared/SGDS.Shared/DTOs/Dashboard/Common/GroupeSanguinStatDto.cs
+ 1582  clear
+ 1583  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1584  cd ~/All_.NET_Projects/SGDS
+ 1585  grep -R "GroupeSanguinGlobalStatDto" Shared/SGDS.Shared
+ 1586  cd ~/All_.NET_Projects/SGDS
+ 1587  sed -i 's/GroupeSanguinGlobalStatDto/GroupeSanguinStatDto/g' Shared/SGDS.Shared/DTOs/Dashboard/DashboardDto.cs Shared/SGDS.Shared/DTOs/Dashboard/DonDeSang/DashboardDonDeSangDto.cs
+ 1588  grep -R "GroupeSanguinGlobalStatDto" Shared/SGDS.Shared
+ 1589  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1590  Shared/SGDS.Shared/DTOs/Dashboard/Demande/EvolutionMensuelleDemandeDto.cs
+ 1591  touch Shared/SGDS.Shared/DTOs/Dashboard/Demande/EvolutionMensuelleDemandeDto.cs
+ 1592  nano Shared/SGDS.Shared/DTOs/Dashboard/Demande/EvolutionMensuelleDemandeDto.cs
+ 1593  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1594  curl http://localhost:5276/api/dashboard
+ 1595  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1596  dotnet clean
+ 1597  dotnet restore
+ 1598  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1599  glances
+ 1600  cd SGDS.Server.API
+ 1601  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1602  dotnet run
+ 1603  cd SGDS.Client/
+ 1604  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1605  dotnet clean
+ 1606  dotnet restore
+ 1607  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1608  dotnet run
+ 1609  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1610  dotnet run
+ 1611  cd All_.NET_Projects/
+ 1612  cd SGDS
+ 1613  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1614  cd ~/All_.NET_Projects/SGDS/Client/SGDS.Client
+ 1615  dotnet add package ApexCharts
+ 1616  sudo -u postgres psql -d sgds_db
+ 1617  glances
+ 1618  cd SGDS.Server.API
+ 1619  dotnet run
+ 1620  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1621  dotnet run
+ 1622  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1623  dotnet run
+ 1624  cd SGDS.Client/
+ 1625  dotnet run
+ 1626  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1627  dotnet run
+ 1628  cd All_.NET_Projects/
+ 1629  cd SGDS
+ 1630  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1631  glances
+ 1632  cd SGDS.Server.API
+ 1633  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1634  dotnet run
+ 1635  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1636  dotnet run
+ 1637  cd SGDS.Client/
+ 1638  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1639  dotnet run
+ 1640  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1641  dotnet run
+ 1642  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1643  dotnet run
+ 1644  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1645  dotnet clean
+ 1646  dotnet restore
+ 1647  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1648  cd All
+ 1649  cd All_.NET_Projects/
+ 1650  cd SGDS
+ 1651  dotnet clean
+ 1652  dotnet restore
+ 1653  dotnet clean
+ 1654  dotnet restore
+ 1655  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1656  dotnet clean
+ 1657  dotnet restore
+ 1658  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1659  nano create-demande-feature.sh
+ 1660  chmod +x create-demande-feature.sh
+ 1661  ./create-demande-feature.sh
+ 1662  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1663  dotnet clean
+ 1664  dotnet restore
+ 1665  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1666  dotnet clean
+ 1667  dotnet restore
+ 1668  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1669  glances
+ 1670  cd SGDS.Server.API
+ 1671  dotnet run
+ 1672  cd SGDS.Client/
+ 1673  dotnet run
+ 1674  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1675  dotnet run
+ 1676  nano create-demande-feature.sh
+ 1677  chmod +x create-demande-feature.sh
+ 1678  ./create-demande-feature.sh
+ 1679  nano create-demande-feature.sh
+ 1680  chmod +x create-demande-feature.sh
+ 1681  ./create-demande-feature.sh
+ 1682  dotnet clean
+ 1683  dotnet restore
+ 1684  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1685  dotnet run
+ 1686  glances
+ 1687  cd All_.NET_Projects/
+ 1688  cd SGDS
+ 1689  dotnet clean
+ 1690  dotnet restore
+ 1691  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1692  dotnet list reference
+ 1693  find . -name "*.csproj"
+ 1694  dotnet list Client/SGDS.Client/SGDS.Client.csproj reference
+ 1695  cat Client/SGDS.Client/Features/Demande/Services/IDemandeService.cs
+ 1696  cat Shared/SGDS.Shared/Request/Demande/CreateDemandeRequest.cs
+ 1697  grep -n "MudTextField\|MudNumericField" Client/SGDS.Client/Features/Demande/Components/DemandeForm.razor
+ 1698  find . -name "DemandeForm.razor"
+ 1699  head -20 SGDS.Client/Features/Demandes/Components/DemandeForm.razor
+ 1700  rm -rf SGDS.Client/Features/Demandes
+ 1701  find . -name "DemandeForm.razor"
+ 1702  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} +
+ 1703  dotnet clean
+ 1704  dotnet restore
+ 1705  dotnet build
+ 1706  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1707  dotnet list reference
+ 1708  cd SGDS.Server
+ 1709  dotnet list reference
+ 1710  cd SGDS.Server.API
+ 1711  dotnet run
+ 1712  cd SGDS.Client/
+ 1713  dotnet list reference
+ 1714  clear
+ 1715  dotnet run
+ 1716  cd All_.NET_Projects/
+ 1717  cd SGDS
+ 1718  dotnet clean
+ 1719  dotnet restore
+ 1720  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1721  dotnet list reference
+ 1722  cd SGDS.Client/
+ 1723  dotnet list reference
+ 1724  cd ..
+ 1725  dotnet sln list
+ 1726  dotnet add Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference Shared/SGDS.Shared/SGDS.Shared.csproj
+ 1727  dotnet add Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference Server/SGDS.Server.Domain/SGDS.Server.Domain.csproj
+ 1728  dotnet add Server/SGDS.Server.Application/SGDS.Server.Application.csproj package Microsoft.EntityFrameworkCore
+ 1729  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1730  dotnet add Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj package Microsoft.EntityFrameworkCore --version 10.0.10
+ 1731  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1732  dotnet add Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.10
+ 1733  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1734  sudo fuser -k 5173/tcp
+ 1735  glances
+ 1736  cd SGDS.Client/
+ 1737  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1738  dotnet run
+ 1739  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1740  dotnet run
+ 1741  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1742  dotnet run
+ 1743  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1744  dotnet run
+ 1745  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1746  dotnet run
+ 1747  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1748  dotnet run
+ 1749  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1750  dotnet run
+ 1751  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1752  dotnet run
+ 1753  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1754  dotnet run
+ 1755  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1756  dotnet run
+ 1757  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1758  dotnet run
+ 1759  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1760  dotnet run
+ 1761  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1762  dotnet run
+ 1763  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1764  dotnet run
+ 1765  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1766  dotnet run
+ 1767  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1768  dotnet run
+ 1769  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1770  dotnet run
+ 1771  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1772  dotnet run
+ 1773  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1774  dotnet run
+ 1775  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1776  dotnet run
+ 1777  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1778  dotnet run
+ 1779  cd All_.NET_Projects/
+ 1780  cd SGDS
+ 1781  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1782  dotnet clean
+ 1783  dotnet restore
+ 1784  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1785  dotnet add Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj
+ 1786  dotnet clean
+ 1787  dotnet remove Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj
+ 1788  dotnet clean
+ 1789  dotnet restore
+ 1790  dotnet clean
+ 1791  dotnet restore
+ 1792  dotnet remove Server/SGDS.Server.Application/SGDS.Server.Application.csproj reference Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj
+ 1793  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1794  dotnet clean
+ 1795  dotnet restore
+ 1796  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1797  dotnet clean
+ 1798  dotnet restore
+ 1799  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1800  glances
+ 1801  cd All_.NET_Projects/
+ 1802  cd SGDS
+ 1803  dotnet clean
+ 1804  dotnet restore
+ 1805  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1806  dotnet clean
+ 1807  dotnet restore
+ 1808  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1809  dotnet clean
+ 1810  dotnet restore
+ 1811  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1812  dotnet add Client/SGDS.Client package Microsoft.AspNetCore.WebUtilities
+ 1813  dotnet clean
+ 1814  dotnet restore
+ 1815  dotnet add Client/SGDS.Client package Microsoft.AspNetCore.WebUtilities
+ 1816  dotnet clean
+ 1817  dotnet restore
+ 1818  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1819  dotnet clean
+ 1820  dotnet restore
+ 1821  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1822  dotnet clean
+ 1823  dotnet restore
+ 1824  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1825  dotnet clean
+ 1826  dotnet restore
+ 1827  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1828  cd SGDS.Client/
+ 1829  dotnet run
+ 1830  cd SGDS.Server.API
+ 1831  dotnet run
+ 1832  cd All_.NET_Projects/
+ 1833  cd SGDS
+ 1834  dotnet clean
+ 1835  dotnet restore
+ 1836  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1837  dotnet clean
+ 1838  dotnet restore
+ 1839  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1840  dotnet clean
+ 1841  dotnet restore
+ 1842  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1843  dotnet clean
+ 1844  dotnet restore
+ 1845  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1846  dotnet clean
+ 1847  dotnet restore
+ 1848  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1849  dotnet clean
+ 1850  dotnet restore
+ 1851  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1852  dotnet clean
+ 1853  dotnet restore
+ 1854  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1855  glances
+ 1856  cd All_.NET_Projects/
+ 1857  cs SG
+ 1858  cs SGDS
+ 1859  cD SGDS
+ 1860  cd SGDS
+ 1861  clear
+ 1862  dotnet clean
+ 1863  dotnet restore
+ 1864  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1865  dotnet clean
+ 1866  dotnet restore
+ 1867  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1868  dotnet clean
+ 1869  dotnet restore
+ 1870  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1871  dotnet clean
+ 1872  dotnet restore
+ 1873  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1874  find . -name "IBaseService.cs"
+ 1875  dotnet clean
+ 1876  dotnet restore
+ 1877  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1878  dotnet clean
+ 1879  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1880  dotnet clean
+ 1881  dotnet restore
+ 1882  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1883  dotnet clean
+ 1884  dotnet restore
+ 1885  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1886  grep -R "MudPopoverProvider" .
+ 1887  curl http://localhost:5276/api/demande/paged?page=0&pageSize=10
+ 1888  curl "http://localhost:5276/api/demande/paged?page=0&pageSize=10"
+ 1889  clear
+ 1890  dotnet clean
+ 1891  dotnet restore
+ 1892  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1893  cd SGDS.Server.API
+ 1894  dotnet run
+ 1895  dotnet clean
+ 1896  dotnet restore
+ 1897  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1898  dotnet run
+ 1899  dotnet clean
+ 1900  dotnet restore
+ 1901  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1902  dotnet run
+ 1903  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1904  dotnet run
+ 1905  cd All_.NET_Projects/
+ 1906  cd SGDS
+ 1907  dotnet clean
+ 1908  dotnet restore
+ 1909  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1910  sudo apt update
+ 1911  sudo apt install tree
+ 1912  tree SGDS.Client
+ 1913  tree SGDS.Client -L 2
+ 1914  cat SGDS.Client/Layout/MainLayout.razor
+ 1915  find SGDS.Client -maxdepth 3 -type f | sort
+ 1916  ls -la
+ 1917  ls -la SGDS.Client
+ 1918  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1919  find SGDS.Client -maxdepth 3 -type f | sort
+ 1920  tldr
+ 1921  tldr tree
+ 1922  tree -L
+ 1923  tree -P
+ 1924  sudo apt update && sudo apt install tree
+ 1925  tree
+ 1926  glances
+ 1927  cd SGDS.Server.API
+ 1928  dotnet run
+ 1929  cd SGDS.Client/
+ 1930  dotnet run
+ 1931  dotnet clean
+ 1932  dotnet restore
+ 1933  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1934  dotnet run
+ 1935  dotnet clean
+ 1936  dotnet build
+ 1937  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1938  tree SGDS.Client
+ 1939  tree -d
+ 1940  tree Layout
+ 1941  cat Layout/MainLayout.razor
+ 1942  cat _Imports.razor
+ 1943  find . -name "App.razor" -print
+ 1944  cat App.razor
+ 1945  cat SGDS.Client.csproj
+ 1946  dotnet clean
+ 1947  dotnet build
+ 1948  rm -rf bin obj
+ 1949  dotnet restore
+ 1950  dotnet build
+ 1951  dotnet build -v:minimal
+ 1952  dotnet build
+ 1953  cd SGDS.Client/
+ 1954  dotnet build -v:minimal
+ 1955  OmniSharp: Restart OmniSharp
+ 1956  rm -rf ~/.config/Code/User/workspaceStorage
+ 1957  code .
+ 1958  cd All_.NET_Projects/
+ 1959  cd SGDS
+ 1960  dotnet clean
+ 1961  dotnet restore
+ 1962  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1963  dotnet build -v:minimal
+ 1964  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1965  curl http://localhost:5173/demandepagination
+ 1966  dotnet clean
+ 1967  dotnet restore
+ 1968  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1969  dotnet clean
+ 1970  dotnet restore
+ 1971  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1972  clear
+ 1973  dotnet clean
+ 1974  dotnet restore
+ 1975  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1976  dotnet clean
+ 1977  dotnet restore
+ 1978  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1979  dotnet clean
+ 1980  dotnet restore
+ 1981  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1982  cd ~/All_.NET_Projects/SGDS/Client/SGDS.Client
+ 1983  rm -rf .vscode
+ 1984  rm -rf obj
+ 1985  rm -rf bin
+ 1986  glances
+ 1987  dotnet run
+ 1988  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1989  dotnet run
+ 1990  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1991  dotnet run
+ 1992  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1993  dotnet run
+ 1994  dotnet clean
+ 1995  dotnet restore
+ 1996  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 1997  dotnet clean
+ 1998  dotnet restore
+ 1999  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 2000  dotnet run
+ 2001  cd All_.NET_Projects/
+ 2002  cd SGDS
+ 2003  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 2004  dotnet clean
+ 2005  dotnet restore
+ 2006  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 2007  dotnet clean
+ 2008  dotnet restore
+ 2009  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 2010  dotnet clean
+ 2011  dotnet restore
+ 2012  find . -type d \( -name "bin" -o -name "obj" \) -exec rm -rf {} + && dotnet clean && dotnet build
+ 2013  history >> historyCommand

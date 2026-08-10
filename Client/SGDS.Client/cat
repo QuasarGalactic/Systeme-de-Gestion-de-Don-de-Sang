@@ -1,0 +1,34 @@
+{
+  "runtime": "Net100",
+  "documentGenerators": {
+    "fromDocument": {
+      "json": "",
+      "url": "http://localhost:5276/swagger/v1/swagger.json",
+      "output": null
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "SGDSApiClient",
+      "namespace": "SGDS.Client.Services.Api.Generated",
+      "clientBaseClass": null,
+      "configurationClass": null,
+      "generateClientInterfaces": true,
+      "clientInterfaceName": "ISGDSApiClient",
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "generateExceptionClass": true,
+      "exceptionClass": "ApiException",
+      "wrapDtoExceptions": true,
+      "httpClientType": "System.Net.Http.HttpClient",
+      "useBaseUrl": true,
+      "generateBaseUrlProperty": true,
+      "jsonLibrary": "SystemTextJson",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateOptionalParameters": true,
+      "language": "CSharp",
+      "generateDtoTypes": false,
+      "output": "Services/Api/Generated/SGDSApiClient.cs"
+    }
+  }
+}

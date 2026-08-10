@@ -1,0 +1,39 @@
+﻿
+@page "/"
+@using MudBlazor
+
+@inject NavigationManager NavigationManager
+
+@inject NavigationManager Navigation
+
+<MudStack Row="true" Spacing="2" Justify="Justify.Center" Style="height: 350px;">
+    <MudButton Variant="Variant.Filled" 
+               Size="Size.Large" 
+               Style="width: 200px; background-color: white; color: #D50000;" 
+               Class="mt-auto" 
+               OnClick="RedirectToDon">
+        Don
+    </MudButton>
+    
+    <MudButton Variant="Variant.Filled" 
+               Size="Size.Large" 
+               Style="width: 200px; background-color: #D50000; color: white;" 
+               Class="mt-auto" 
+               OnClick="RedirectToDemande">
+        Demande
+    </MudButton>
+</MudStack>
+
+@code {
+    private MudTheme Theme = new MudTheme();
+
+    private void RedirectToDon()
+    {
+        Navigation.NavigateTo("/don");
+    }
+
+    private void RedirectToDemande()
+    {
+        Navigation.NavigateTo("/demande");
+    }
+}

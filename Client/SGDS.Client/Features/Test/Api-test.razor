@@ -1,0 +1,39 @@
+@*
+@page "/api-test"
+@using SGDS.Client.Services.Api.Generated
+
+@inject ISGDSApiClient ApiClient
+
+
+<MudButton OnClick="TestApi">
+    Tester API
+</MudButton>
+
+
+<MudText>
+    @message
+</MudText>
+
+
+@code {
+
+    private string message = "";
+
+
+    private async Task TestApi()
+    {
+        try
+        {
+            var demandes = await ApiClient.Demande_GetAllAsync();
+
+            message =
+                $"Nombre de demandes : {demandes.Count}";
+        }
+        catch(Exception ex)
+        {
+            message = ex.Message;
+        }
+    }
+}
+
+*@

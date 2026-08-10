@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Client/">
+    <Project Path="Client/SGDS.Client/SGDS.Client.csproj" />
+  </Folder>
+  <Folder Name="/Server/">
+    <Project Path="Server/SGDS.Server.API/SGDS.Server.API.csproj" />
+    <Project Path="Server/SGDS.Server.Application/SGDS.Server.Application.csproj" />
+    <Project Path="Server/SGDS.Server.Domain/SGDS.Server.Domain.csproj" />
+    <Project Path="Server/SGDS.Server.Infrastructure/SGDS.Server.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/SGDS.Shared/SGDS.Shared.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/SGDS.Client.Tests/SGDS.Client.Tests.csproj" />
+  </Folder>
+</Solution>

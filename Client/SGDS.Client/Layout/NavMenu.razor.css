@@ -1,0 +1,71 @@
+
+.pnst-drawer {
+
+    background: #FFFFFF;
+
+}
+
+
+.pnst-header {
+
+    background: linear-gradient(
+        135deg,
+        #D71920,
+        #A50F1B
+    );
+
+    color:white;
+
+    height:180px;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+
+.user-card {
+
+    border-radius:16px;
+
+    background:#FDECEC;
+
+}
+
+
+
+::deep .mud-nav-link {
+
+    border-radius:12px;
+
+    margin-bottom:6px;
+
+}
+
+
+
+::deep .mud-nav-link:hover {
+
+    background:#FDECEC;
+
+}
+
+
+
+::deep .mud-nav-link.active {
+
+    background:#D71920;
+
+    color:white;
+
+}
+
+
+
+::deep .mud-nav-link.active .mud-icon-root {
+
+    color:white;
+
+}

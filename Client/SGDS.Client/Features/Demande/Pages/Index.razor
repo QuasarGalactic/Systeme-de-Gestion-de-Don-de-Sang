@@ -1,0 +1,43 @@
+
+@page "/demandes"
+
+@using SGDS.Client.Features.Demande.Components
+
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge"
+              Class="mt-6">
+
+
+    <MudStack Spacing="3">
+
+
+        <MudPaper Elevation="2"
+                  Class="pa-4">
+
+
+            <MudText Typo="Typo.h5">
+
+                Gestion des demandes de sang
+
+            </MudText>
+
+
+            <MudText Typo="Typo.body2"
+                     Color="Color.Secondary">
+
+                Consultation et suivi des demandes transfusionnelles
+
+            </MudText>
+
+
+        </MudPaper>
+
+
+
+        <DemandeTable />
+
+
+    </MudStack>
+
+
+</MudContainer>

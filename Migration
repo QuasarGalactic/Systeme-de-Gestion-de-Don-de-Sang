@@ -1,0 +1,278 @@
+dotnet ef migrations add InitialMigration --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+Build started...
+Build succeeded.
+Done. To undo this action, use 'ef migrations remove'
+poseidon@ZEUS:~/All_.NET_Projects/SGDS$ dotnet ef database update --project Server/SGDS.Server.Infrastructure --startup-project Server/SGDS.Server.API
+Build started...
+Build succeeded.
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (110ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+Failed executing DbCommand (110ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1,074ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+          "MigrationId" character varying(150) NOT NULL,
+          "ProductVersion" character varying(32) NOT NULL,
+          CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+      );
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE "__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260804154435_InitialMigration'.
+Applying migration '20260804154435_InitialMigration'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (531ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "CroixRougeHaitienne" (
+          "Id" uuid NOT NULL,
+          "NomSite" character varying(150) NOT NULL,
+          "CodeCentre" character varying(50) NOT NULL,
+          "Departement" character varying(100) NOT NULL,
+          "EstActif" boolean NOT NULL DEFAULT TRUE,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_CroixRougeHaitienne" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (535ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Partenaire" (
+          "Id" uuid NOT NULL,
+          "TypePartenaire" character varying(50) NOT NULL,
+          "Telephone" character varying(30),
+          "Email" character varying(100),
+          "Adresse" character varying(200),
+          "EstActif" boolean NOT NULL DEFAULT TRUE,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_Partenaire" PRIMARY KEY ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (472ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "CentrePrelevement" (
+          "Id" uuid NOT NULL,
+          "NomCentrePrelevement" character varying(150) NOT NULL,
+          "CodeCentrePrelevement" character varying(50) NOT NULL,
+          "Telephone" character varying(30),
+          "Email" character varying(100),
+          "Adresse" character varying(200),
+          "TypeCentrePrelevement" character varying(20) NOT NULL,
+          "EstActif" boolean NOT NULL DEFAULT TRUE,
+          "CroixRougeHaitienneId" uuid NOT NULL,
+          "PartenaireId" uuid,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_CentrePrelevement" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_CentrePrelevement_CroixRougeHaitienne_CroixRougeHaitienneId" FOREIGN KEY ("CroixRougeHaitienneId") REFERENCES "CroixRougeHaitienne" ("Id") ON DELETE CASCADE,
+          CONSTRAINT "FK_CentrePrelevement_Partenaire_PartenaireId" FOREIGN KEY ("PartenaireId") REFERENCES "Partenaire" ("Id")
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (251ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Demandeur" (
+          "Id" uuid NOT NULL,
+          "CodeDemandeur" character varying(50) NOT NULL,
+          "RaisonDemande" character varying(250),
+          "EstPrioritaire" boolean NOT NULL DEFAULT FALSE,
+          "PartenaireId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_Demandeur" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_Demandeur_Partenaire_PartenaireId" FOREIGN KEY ("PartenaireId") REFERENCES "Partenaire" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (338ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Donneur" (
+          "Id" uuid NOT NULL,
+          "CodeDonneur" character varying(50) NOT NULL,
+          "GroupeSanguin" character varying(5) NOT NULL,
+          "EstEligible" boolean NOT NULL DEFAULT TRUE,
+          "DateDernierDon" timestamp with time zone,
+          "PartenaireId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_Donneur" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_Donneur_Partenaire_PartenaireId" FOREIGN KEY ("PartenaireId") REFERENCES "Partenaire" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (186ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Organisation" (
+          "Id" uuid NOT NULL,
+          "NomOrganisation" character varying(150) NOT NULL,
+          "TypeOrganisation" character varying(30) NOT NULL,
+          "Nif" character varying(20),
+          "Sigle" character varying(20),
+          "NomResponsable" character varying(150),
+          CONSTRAINT "PK_Organisation" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_Organisation_Partenaire_Id" FOREIGN KEY ("Id") REFERENCES "Partenaire" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (193ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Personne" (
+          "Id" uuid NOT NULL,
+          "Nom" character varying(100) NOT NULL,
+          "Prenom" character varying(100) NOT NULL,
+          "Cin" character varying(20),
+          "Nif" character varying(20),
+          "Genre" character varying(20) NOT NULL,
+          "GroupeSanguin" character varying(5),
+          "DateNaissance" timestamp with time zone NOT NULL,
+          "LieuNaissance" character varying(150),
+          CONSTRAINT "PK_Personne" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_Personne_Partenaire_Id" FOREIGN KEY ("Id") REFERENCES "Partenaire" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (350ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "DonDeSang" (
+          "Id" uuid NOT NULL,
+          "DateDon" timestamp with time zone NOT NULL,
+          "QuantitePreleveeMl" numeric(18,2) NOT NULL,
+          "Statut" character varying(50) NOT NULL,
+          "DonneurId" uuid NOT NULL,
+          "CentrePrelevementId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_DonDeSang" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_DonDeSang_CentrePrelevement_CentrePrelevementId" FOREIGN KEY ("CentrePrelevementId") REFERENCES "CentrePrelevement" ("Id") ON DELETE RESTRICT,
+          CONSTRAINT "FK_DonDeSang_Donneur_DonneurId" FOREIGN KEY ("DonneurId") REFERENCES "Donneur" ("Id") ON DELETE RESTRICT
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (371ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "PocheSang" (
+          "Id" uuid NOT NULL,
+          "NumeroPoche" character varying(50) NOT NULL,
+          "GroupeSanguin" character varying(10) NOT NULL,
+          "Statut" character varying(50) NOT NULL,
+          "DonDeSangId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_PocheSang" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_PocheSang_DonDeSang_DonDeSangId" FOREIGN KEY ("DonDeSangId") REFERENCES "DonDeSang" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (241ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "AnalyseMedicale" (
+          "Id" uuid NOT NULL,
+          "CodeAnalyse" character varying(50) NOT NULL,
+          "TypeAnalyse" character varying(50) NOT NULL,
+          "EstConforme" boolean NOT NULL,
+          "DateAnalyse" timestamp with time zone NOT NULL,
+          "Remarques" character varying(500),
+          "PocheSangId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_AnalyseMedicale" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_AnalyseMedicale_PocheSang_PocheSangId" FOREIGN KEY ("PocheSangId") REFERENCES "PocheSang" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (265ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "ProduitSanguin" (
+          "Id" uuid NOT NULL,
+          "CodeProduit" character varying(100) NOT NULL,
+          "TypeProduit" character varying(50) NOT NULL,
+          "GroupeSanguin" character varying(10) NOT NULL,
+          "DatePreparation" timestamp with time zone NOT NULL,
+          "DateExpiration" timestamp with time zone NOT NULL,
+          "PocheSangId" uuid NOT NULL,
+          "DateCreation" timestamp with time zone NOT NULL,
+          "CreePar" text,
+          "DateDerniereModification" timestamp with time zone,
+          "ModifiePar" text,
+          CONSTRAINT "PK_ProduitSanguin" PRIMARY KEY ("Id"),
+          CONSTRAINT "FK_ProduitSanguin_PocheSang_PocheSangId" FOREIGN KEY ("PocheSangId") REFERENCES "PocheSang" ("Id") ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (125ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_AnalyseMedicale_CodeAnalyse" ON "AnalyseMedicale" ("CodeAnalyse");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (126ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_AnalyseMedicale_PocheSangId" ON "AnalyseMedicale" ("PocheSangId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_CentrePrelevement_CodeCentrePrelevement" ON "CentrePrelevement" ("CodeCentrePrelevement");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_CentrePrelevement_CroixRougeHaitienneId" ON "CentrePrelevement" ("CroixRougeHaitienneId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (126ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_CentrePrelevement_PartenaireId" ON "CentrePrelevement" ("PartenaireId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Demandeur_CodeDemandeur" ON "Demandeur" ("CodeDemandeur");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (140ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Demandeur_PartenaireId" ON "Demandeur" ("PartenaireId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (183ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_DonDeSang_CentrePrelevementId" ON "DonDeSang" ("CentrePrelevementId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (126ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_DonDeSang_DonneurId" ON "DonDeSang" ("DonneurId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Donneur_CodeDonneur" ON "Donneur" ("CodeDonneur");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (127ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Donneur_PartenaireId" ON "Donneur" ("PartenaireId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Organisation_Nif" ON "Organisation" ("Nif");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (171ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Personne_Cin" ON "Personne" ("Cin");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (127ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_Personne_Nif" ON "Personne" ("Nif");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (126ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_PocheSang_DonDeSangId" ON "PocheSang" ("DonDeSangId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (215ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_PocheSang_NumeroPoche" ON "PocheSang" ("NumeroPoche");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (170ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_ProduitSanguin_CodeProduit" ON "ProduitSanguin" ("CodeProduit");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (116ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_ProduitSanguin_DateExpiration" ON "ProduitSanguin" ("DateExpiration");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (126ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX "IX_ProduitSanguin_PocheSangId" ON "ProduitSanguin" ("PocheSangId");
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+      VALUES ('20260804154435_InitialMigration', '10.0.10');
+Done.
+poseidon@ZEUS:~/All_.NET_Projects/SGDS$ 
+

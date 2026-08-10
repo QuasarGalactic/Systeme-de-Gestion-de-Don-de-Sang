@@ -1,0 +1,93 @@
+@*
+@using System.Net.Http.Json
+@using SGDS.Shared.Features
+@using SGDS.Shared.ValueObjects
+
+@inject IDemandeService DemandeService
+@implements IDisposable
+
+<MudDataGrid @ref="dataGrid" T="DemandeDto" ServerData="ServerReload" Filterable="false">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6" Style="color: #D50000; font-weight: bold;">Tables des Demandes</MudText>
+        <MudSpacer />
+        <MudTextField T="string" 
+                      Value="@searchString" 
+                      ValueChanged="@OnSearchChanged" 
+                      Placeholder="Rechercher..." 
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search" 
+                      IconSize="Size.Medium" 
+                      Class="mt-0"></MudTextField>
+    </ToolBarContent>
+
+    <Columns>
+        <PropertyColumn Property="x => x.DateCreation" Title="Date" Format="dd/MM/yyyy HH:mm" Sortable="true" 
+                    HeaderStyle="color: #D50000; font-weight: bold;" />
+    
+        <PropertyColumn Property="x => x.DemandeurId" Title="Demandeur ID" Sortable="true" 
+                    HeaderStyle="color: #D50000; font-weight: bold;" />
+    
+        <PropertyColumn Property="x => x.GroupeSanguin" Title="Groupe Sanguin" Sortable="true" 
+                    HeaderStyle="color: #D50000; font-weight: bold;" />
+    
+        <PropertyColumn Property="x => x.Quantite" Title="Quantité" 
+                    HeaderStyle="color: #D50000; font-weight: bold;" />
+    
+        <TemplateColumn Title="Urgent" 
+                    HeaderStyle="color: #D50000; font-weight: bold;">
+            <CellTemplate>
+            @if (context.Item.EstUrgent)
+            {
+                <MudButton Variant="Variant.Filled" Style="background-color: #D50000; color: white;" Size="Size.Small">Urgent</MudButton>
+            }
+            else
+            {
+                <MudButton Variant="Variant.Filled" Style="background-color: #757575; color: white;" Size="Size.Small">Normal</MudButton>
+            }
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+
+    <PagerContent>
+        <MudDataGridPager T="DemandeDto" />
+    </PagerContent>
+</MudDataGrid>
+
+@code {
+#nullable enable
+    private MudDataGrid<DemandeDto>? dataGrid;
+    private string searchString = string.Empty;
+    private System.Threading.Timer? _debounceTimer;
+
+    private async Task<GridData<DemandeDto>> ServerReload(GridState<DemandeDto> state, CancellationToken token)
+    {
+        return await DemandeService.GetPagedDemandeAsync(state, searchString, token);
+    }
+
+    private void OnSearchChanged(string text)
+    {
+        searchString = text ?? string.Empty;
+
+        _debounceTimer?.Dispose();
+
+        _debounceTimer = new System.Threading.Timer(_ =>
+        {
+            InvokeAsync(async () =>
+            {
+                if (dataGrid != null)
+                {
+                    await dataGrid.ReloadServerData();
+                }
+                StateHasChanged();
+            });
+        }, null, 300, Timeout.Infinite);
+    }
+
+    public void Dispose()
+    {
+        _debounceTimer?.Dispose();
+    }
+#nullable disable
+}
+
+*@

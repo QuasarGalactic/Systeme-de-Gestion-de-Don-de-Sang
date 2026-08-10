@@ -1,0 +1,378 @@
+
+@using SGDS.Shared.Features
+@using SGDS.Client.Features.Demande.Services
+
+@inject IDemandeService DemandeService
+
+
+<MudPaper Elevation="2" Class="pa-4">
+
+
+    <MudDataGrid T="DemandeDto"
+                 @ref="_dataGrid"
+                 Items="_demandes"
+                 Filterable="false"
+                 Hover="true"
+                 Dense="true"
+                 SortMode="SortMode.Multiple">
+
+
+        <ToolBarContent>
+
+
+            <MudText Typo="Typo.h6">
+                Gestion des demandes de sang
+            </MudText>
+
+
+            <MudSpacer />
+
+
+            <MudTextField T="string"
+                          ValueChanged="OnSearch"
+                          Placeholder="Rechercher..."
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          Class="mt-0" />
+
+
+        </ToolBarContent>
+
+
+
+        <Columns>
+
+
+            <!-- Date -->
+
+            <PropertyColumn 
+                Property="x => x.DateCreation"
+                Title="Date"
+                Sortable="true" />
+
+
+
+            <!-- Demandeur -->
+
+            <PropertyColumn
+                Property="x => x.DemandeurId"
+                Title="Demandeur"
+                Sortable="false" />
+
+
+
+            <!-- Groupe sanguin -->
+
+            <TemplateColumn Title="Groupe sanguin">
+
+
+                <CellTemplate>
+
+
+                    <MudChip Color="Color.Primary"
+                             Size="Size.Small">
+
+
+                        @context.Item.GroupeSanguin
+
+
+                    </MudChip>
+
+
+                </CellTemplate>
+
+
+            </TemplateColumn>
+
+
+
+
+            <!-- Quantité -->
+
+            <PropertyColumn
+                Property="x => x.Quantite"
+                Title="Quantité"
+                Sortable="true" />
+
+
+
+
+
+            <!-- Urgence -->
+
+            <TemplateColumn Title="Priorité">
+
+
+                <CellTemplate>
+
+
+                    @if(context.Item.EstUrgent)
+                    {
+
+                        <MudChip Color="Color.Error"
+                                 Size="Size.Small">
+
+                            Urgent
+
+                        </MudChip>
+
+                    }
+                    else
+                    {
+
+                        <MudChip Color="Color.Default"
+                                 Size="Size.Small">
+
+                            Normal
+
+                        </MudChip>
+
+                    }
+
+
+                </CellTemplate>
+
+
+            </TemplateColumn>
+
+
+
+
+
+            <!-- Actions -->
+
+            <TemplateColumn Title="Actions">
+
+
+                <CellTemplate>
+
+
+                    <MudIconButton
+                        Icon="@Icons.Material.Filled.Edit"
+                        Color="Color.Primary"
+                        Size="Size.Small"
+                        OnClick="@(() => Edit(context.Item.Id))" />
+
+
+
+                    <MudIconButton
+                        Icon="@Icons.Material.Filled.Delete"
+                        Color="Color.Error"
+                        Size="Size.Small"
+                        OnClick="@(() => Delete(context.Item.Id))" />
+
+
+                </CellTemplate>
+
+
+            </TemplateColumn>
+
+
+        </Columns>
+
+
+
+
+        <NoRecordsContent>
+
+            <MudText>
+                Aucune demande trouvée
+            </MudText>
+
+        </NoRecordsContent>
+
+
+
+
+        <LoadingContent>
+
+            <MudText>
+                Chargement...
+            </MudText>
+
+        </LoadingContent>
+
+
+
+
+        <PagerContent>
+
+            <MudDataGridPager T="DemandeDto" />
+
+        </PagerContent>
+
+
+    </MudDataGrid>
+
+
+</MudPaper>
+
+
+
+@if(!string.IsNullOrEmpty(ErrorMessage))
+{
+
+    <MudAlert Severity="Severity.Error"
+              Class="mt-4">
+
+        @ErrorMessage
+
+    </MudAlert>
+
+}
+
+
+
+@code {
+
+
+    private MudDataGrid<DemandeDto>? _dataGrid;
+
+
+    private List<DemandeDto> _demandes = new();
+
+
+
+    private string? _search;
+
+
+    private string? ErrorMessage;
+
+
+
+    protected override async Task OnInitializedAsync()
+    {
+
+        await LoadDemandes();
+
+    }
+
+
+
+
+    private async Task LoadDemandes()
+    {
+
+        try
+        {
+
+            ErrorMessage = null;
+
+
+            var response =
+                await DemandeService.GetAllAsync();
+
+
+
+            if(response.Success && response.Data != null)
+            {
+
+                _demandes =
+                    response.Data;
+
+            }
+            else
+            {
+
+                ErrorMessage =
+                    response.Message;
+
+            }
+
+
+        }
+        catch(Exception ex)
+        {
+
+            ErrorMessage =
+                ex.Message;
+
+        }
+
+    }
+
+
+
+
+
+    private async Task OnSearch(string value)
+    {
+
+        _search = value;
+
+
+
+        if(string.IsNullOrWhiteSpace(_search))
+        {
+
+            await LoadDemandes();
+
+            return;
+
+        }
+
+
+
+        _demandes =
+            _demandes
+            .Where(x =>
+                x.GroupeSanguin
+                 .ToString()
+                 .Contains(
+                    _search,
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                x.DemandeurId
+                 .ToString()
+                 .Contains(
+                    _search,
+                    StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+
+
+    }
+
+
+
+
+
+    private void Edit(Guid id)
+    {
+
+        // Navigation vers Edit.razor
+        // sera ajouté avec NavigationManager
+
+    }
+
+
+
+
+
+    private async Task Delete(Guid id)
+    {
+
+        var response =
+            await DemandeService.DeleteAsync(id);
+
+
+
+        if(response.Success)
+        {
+
+            await LoadDemandes();
+
+        }
+        else
+        {
+
+            ErrorMessage =
+                response.Message;
+
+        }
+
+
+    }
+
+
+}

@@ -1,0 +1,535 @@
+@*
+@using FluentValidation
+@using SGDS.Shared.ValueObjects
+@using SGDS.Shared.Request.Demandeur
+@using SGDS.Client.Features.Demandeur.Services
+@inject IDemandeurService DemandeurService
+@inject ISnackbar Snackbar
+
+<div class="d-flex justify-center align-center" style="min-height: 80vh;">
+    <MudCard Elevation="2" Class="pa-4" Style="width: 100%; max-width: 600px;">
+        <MudCardHeader>
+            <CardHeaderContent>
+                <MudText Typo="Typo.h6" Align="Align.Center"Style="font-weight: bold; color: #D50000;">Formulaire du Demandeur</MudText>
+                
+            </CardHeaderContent>
+        </MudCardHeader>
+        <MudForm Model="@_model" @ref="@_form" Validation="@(_validator.ValidateValue)" ValidationDelay="0">
+            <MudCardContent>
+                <MudGrid Spacing="4">
+                    <!-- Choix du Type de Partenaire -->
+                    <MudItem xs="12" Class="d-flex justify-center my-2">
+                        <MudRadioGroup T="TypePartenaire" @bind-Value="_model.Type" For="@(() => _model.Type)">
+                            <MudRadio Value="TypePartenaire.Personne" Color="Color.Primary" Size="Size.Small" Dense>Individu</MudRadio>
+                            <MudRadio Value="TypePartenaire.Organisation" Color="Color.Secondary" Size="Size.Small" Dense>Organisation</MudRadio>
+                        </MudRadioGroup>
+                    </MudItem>
+
+                    <!-- Champs de base Partenaire -->
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Designation"
+                                      For="@(() => _model.Designation)"
+                                      Immediate="true"
+                                      Label="Désignation" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Adresse"
+                                      For="@(() => _model.Adresse)"
+                                      Immediate="true"
+                                      Label="Adresse" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Email"
+                                      For="@(() => _model.Email)"
+                                      Immediate="true"
+                                      Label="Email" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Telephone"
+                                      For="@(() => _model.Telephone)"
+                                      Immediate="true"
+                                      Label="Téléphone" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.MatriculeHabilitation"
+                                      For="@(() => _model.MatriculeHabilitation)"
+                                      Immediate="true"
+                                      Label="Matricule d'habilitation" />
+                    </MudItem>
+
+                    <!-- SECTION PERSONNE -->
+                    @if (_model.Type == TypePartenaire.Personne)
+                    {
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.Nom"
+                                          For="@(() => _model.Nom)"
+                                          Immediate="true"
+                                          Label="Nom" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.Prenom"
+                                          For="@(() => _model.Prenom)"
+                                          Immediate="true"
+                                          Label="Prénom" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.Cin"
+                                          For="@(() => _model.Cin)"
+                                          Immediate="true"
+                                          Label="CIN" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.Nif"
+                                          For="@(() => _model.Nif)"
+                                          Immediate="true"
+                                          Label="NIF" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudDatePicker @bind-Date="_model.DateNaissance"
+                                           For="@(() => _model.DateNaissance)"
+                                           Label="Date de Naissance" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.LieuNaissance"
+                                          For="@(() => _model.LieuNaissance)"
+                                          Immediate="true"
+                                          Label="Lieu de Naissance" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudSelect T="Genre" @bind-Value="_model.Genre"
+                                       For="@(() => _model.Genre)"
+                                       Label="Genre">
+                                <MudSelectItem Value="Genre.Masculin">Masculin</MudSelectItem>
+                                <MudSelectItem Value="Genre.Feminin">Féminin</MudSelectItem>
+                            </MudSelect>
+                        </MudItem>
+                    }
+
+                    <!-- SECTION ORGANISATION -->
+                    @if (_model.Type == TypePartenaire.Organisation)
+                    {
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.Sigle"
+                                          For="@(() => _model.Sigle)"
+                                          Immediate="true"
+                                          Label="Sigle" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="_model.NumeroFiscal"
+                                          For="@(() => _model.NumeroFiscal)"
+                                          Immediate="true"
+                                          Label="Numéro Fiscal" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudSelect T="TypeOrganisation?" @bind-Value="_model.TypeOrganisation"
+                                       For="@(() => _model.TypeOrganisation)"
+                                       Label="Type d'organisation">
+                                <MudSelectItem Value="TypeOrganisation.Hopital">Hôpital</MudSelectItem>
+                                <MudSelectItem Value="TypeOrganisation.Clinique">Clinique</MudSelectItem>
+                                <MudSelectItem Value="TypeOrganisation.Autre">Autre</MudSelectItem>
+                            </MudSelect>
+                        </MudItem>
+                    }
+                </MudGrid>
+            </MudCardContent>
+        </MudForm>
+        
+        <MudCardActions>
+            <div class="d-flex justify-end w-100">
+                    <MudButton Variant="Variant.Filled" Style="background-color: #D50000; color: white;" OnClick="@(async () => await Submit())">Soumettre</MudButton>
+            </div>
+        </MudCardActions>
+
+    </MudCard>
+</div>
+
+@code {
+#nullable enable
+
+    private MudForm _form = null!;
+    private readonly DemandeurFormModel _model = new();
+    private readonly DemandeurValidator _validator = new();
+
+    public class DemandeurFormModel
+    {
+        public TypePartenaire Type { get; set; } = TypePartenaire.Personne;
+        public string Designation { get; set; } = string.Empty;
+        public string Adresse { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telephone { get; set; } = string.Empty;
+        public string MatriculeHabilitation { get; set; } = string.Empty;
+
+        // Propriétés Personne
+        public string? Nom { get; set; }
+        public string? Prenom { get; set; }
+        public string? Cin { get; set; }
+        public string? Nif { get; set; }
+        public DateTime? DateNaissance { get; set; }
+        public string? LieuNaissance { get; set; }
+        public Genre Genre { get; set; } = Genre.Masculin;
+
+        // Propriétés Organisation
+        public string? Sigle { get; set; }
+        public string? NumeroFiscal { get; set; }
+        public TypeOrganisation? TypeOrganisation { get; set; }
+    }
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+
+        if (_form.IsValid)
+        {
+            try
+            {
+                var request = new CreateDemandeurRequest(
+                    Type: _model.Type,
+                    Designation: _model.Designation,
+                    Email: _model.Email,
+                    Adresse: _model.Adresse,
+                    Telephone: _model.Telephone,
+                    MatriculeHabilitation: _model.MatriculeHabilitation,
+                    Nom: _model.Nom,
+                    Prenom: _model.Prenom,
+                    DateNaissance: _model.DateNaissance,
+                    LieuNaissance: _model.LieuNaissance,
+                    Genre: _model.Genre,
+                    Cin: _model.Cin,
+                    Nif: _model.Nif,
+                    Sigle: _model.Sigle,
+                    NumeroFiscal: _model.NumeroFiscal,
+                    TypeOrganisation: _model.TypeOrganisation
+                );
+
+                var apiResponse = await DemandeurService.CreateAsync(request);
+
+                if (apiResponse.Success)
+                {
+                    Snackbar.Add("Demandeur enregistré avec succès !", MudBlazor.Severity.Success);
+                }
+                else
+                {
+                    Snackbar.Add($"Erreur : {apiResponse.Message}", MudBlazor.Severity.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Erreur : {ex.Message}", MudBlazor.Severity.Error);
+            }
+        }
+    }
+
+    public class DemandeurValidator : AbstractValidator<DemandeurFormModel>
+    {
+        public DemandeurValidator()
+        {
+            RuleFor(x => x.Designation).NotEmpty().WithMessage("La désignation est requise.");
+            RuleFor(x => x.Adresse).NotEmpty().WithMessage("L'adresse est requise.");
+            RuleFor(x => x.Email).NotEmpty().EmailAddress().WithMessage("L'email n'est pas valide.");
+            RuleFor(x => x.Telephone).NotEmpty().WithMessage("Le téléphone est requis.");
+            RuleFor(x => x.MatriculeHabilitation).NotEmpty().WithMessage("Le matricule d'habilitation est requis.");
+
+            When(x => x.Type == TypePartenaire.Personne, () =>
+            {
+                RuleFor(x => x.Nom).NotEmpty().WithMessage("Le nom est requis.");
+                RuleFor(x => x.Prenom).NotEmpty().WithMessage("Le prénom est requis.");
+                RuleFor(x => x.DateNaissance).NotNull().WithMessage("La date de naissance est requise.");
+                RuleFor(x => x.LieuNaissance).NotEmpty().WithMessage("Lieu de naissance requis.");
+                RuleFor(x => x.Genre).NotNull().WithMessage("Le genre est requis.");
+            });
+
+            When(x => x.Type == TypePartenaire.Organisation, () =>
+            {
+                RuleFor(x => x.Sigle).NotEmpty().WithMessage("Le sigle est requis.");
+                RuleFor(x => x.TypeOrganisation).NotNull().WithMessage("Le type d'organisation est requis.");
+            });
+        }
+
+        public Func<object, string, Task<IEnumerable<string>>> ValidateValue => async (model, propertyName) =>
+        {
+            var result = await ValidateAsync(ValidationContext<DemandeurFormModel>.CreateWithOptions((DemandeurFormModel)model, x => x.IncludeProperties(propertyName)));
+            return result.IsValid ? Array.Empty<string>() : result.Errors.Select(e => e.ErrorMessage);
+        };
+    }
+
+#nullable restore
+}
+
+*@
+
+
+@*
+@using FluentValidation
+@using SGDS.Shared.ValueObjects
+@using SGDS.Shared.Request.Demandeur
+@using SGDS.Client.Features.Demandeur.Services
+@inject IDemandeurService DemandeurService
+@inject ISnackbar Snackbar
+
+<MudCard Elevation="2" Class="pa-4">
+    <MudCardHeader>
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6">Formulaire du Demandeur</MudText>
+        </CardHeaderContent>
+    </MudCardHeader>
+    <MudForm Model="@_model" @ref="@_form" Validation="@(_validator.ValidateValue)" ValidationDelay="0">
+        <MudCardContent>
+            <MudGrid Spacing="4">
+                <!-- Choix du Type de Partenaire -->
+                <MudItem xs="12" Class="d-flex justify-center my-2">
+                    <MudRadioGroup T="TypePartenaire" @bind-Value="_model.Type" For="@(() => _model.Type)">
+                        <MudRadio Value="TypePartenaire.Personne" Color="Color.Primary">Individu</MudRadio>
+                        <MudRadio Value="TypePartenaire.Organisation" Color="Color.Secondary">Organisation</MudRadio>
+                    </MudRadioGroup>
+                </MudItem>
+
+                <!-- Champs de base Partenaire -->
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Designation"
+                                  For="@(() => _model.Designation)"
+                                  Immediate="true"
+                                  Label="Désignation" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Adresse"
+                                  For="@(() => _model.Adresse)"
+                                  Immediate="true"
+                                  Label="Adresse" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Email"
+                                  For="@(() => _model.Email)"
+                                  Immediate="true"
+                                  Label="Email" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Telephone"
+                                  For="@(() => _model.Telephone)"
+                                  Immediate="true"
+                                  Label="Téléphone" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.MatriculeHabilitation"
+                                  For="@(() => _model.MatriculeHabilitation)"
+                                  Immediate="true"
+                                  Label="Matricule d'habilitation" />
+                </MudItem>
+
+                <!-- SECTION PERSONNE -->
+                @if (_model.Type == TypePartenaire.Personne)
+                {
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Nom"
+                                      For="@(() => _model.Nom)"
+                                      Immediate="true"
+                                      Label="Nom" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Prenom"
+                                      For="@(() => _model.Prenom)"
+                                      Immediate="true"
+                                      Label="Prénom" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Cin"
+                                      For="@(() => _model.Cin)"
+                                      Immediate="true"
+                                      Label="CIN" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Nif"
+                                      For="@(() => _model.Nif)"
+                                      Immediate="true"
+                                      Label="NIF" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudDatePicker @bind-Date="_model.DateNaissance"
+                                       For="@(() => _model.DateNaissance)"
+                                       Label="Date de Naissance" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.LieuNaissance"
+                                      For="@(() => _model.LieuNaissance)"
+                                      Immediate="true"
+                                      Label="Lieu de Naissance" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudSelect T="Genre" @bind-Value="_model.Genre"
+                                   For="@(() => _model.Genre)"
+                                   Label="Genre">
+                            <MudSelectItem Value="Genre.Masculin">Masculin</MudSelectItem>
+                            <MudSelectItem Value="Genre.Feminin">Féminin</MudSelectItem>
+                        </MudSelect>
+                    </MudItem>
+                }
+
+                <!-- SECTION ORGANISATION -->
+                @if (_model.Type == TypePartenaire.Organisation)
+                {
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Sigle"
+                                      For="@(() => _model.Sigle)"
+                                      Immediate="true"
+                                      Label="Sigle" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.NumeroFiscal"
+                                      For="@(() => _model.NumeroFiscal)"
+                                      Immediate="true"
+                                      Label="Numéro Fiscal" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudSelect T="TypeOrganisation?" @bind-Value="_model.TypeOrganisation"
+                                   For="@(() => _model.TypeOrganisation)"
+                                   Label="Type d'organisation">
+                            <MudSelectItem Value="TypeOrganisation.Hopital">Hôpital</MudSelectItem>
+                            <MudSelectItem Value="TypeOrganisation.Clinique">Clinique</MudSelectItem>
+                            <MudSelectItem Value="TypeOrganisation.Autre">Autre</MudSelectItem>
+                        </MudSelect>
+                    </MudItem>
+                }
+            </MudGrid>
+        </MudCardContent>
+    </MudForm>
+    <MudCardActions>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto" OnClick="@(async () => await Submit())">Soumettre</MudButton>
+    </MudCardActions>
+</MudCard>
+
+@code {
+#nullable enable
+
+    private MudForm _form = null!;
+    private readonly DemandeurFormModel _model = new();
+    private readonly DemandeurValidator _validator = new();
+
+    public class DemandeurFormModel
+    {
+        public TypePartenaire Type { get; set; } = TypePartenaire.Personne;
+        public string Designation { get; set; } = string.Empty;
+        public string Adresse { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telephone { get; set; } = string.Empty;
+        public string MatriculeHabilitation { get; set; } = string.Empty;
+
+        // Propriétés Personne
+        public string? Nom { get; set; }
+        public string? Prenom { get; set; }
+        public string? Cin { get; set; }
+        public string? Nif { get; set; }
+        public DateTime? DateNaissance { get; set; }
+        public string? LieuNaissance { get; set; }
+        public Genre Genre { get; set; } = Genre.Masculin;
+
+        // Propriétés Organisation
+        public string? Sigle { get; set; }
+        public string? NumeroFiscal { get; set; }
+        public TypeOrganisation? TypeOrganisation { get; set; }
+    }
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+
+        if (_form.IsValid)
+        {
+            try
+            {
+                var request = new CreateDemandeurDto(
+                    Type: _model.Type,
+                    Designation: _model.Designation,
+                    Email: _model.Email,
+                    Adresse: _model.Adresse,
+                    Telephone: _model.Telephone,
+                    MatriculeHabilitation: _model.MatriculeHabilitation,
+                    Nom: _model.Nom,
+                    Prenom: _model.Prenom,
+                    DateNaissance: _model.DateNaissance,
+                    LieuNaissance: _model.LieuNaissance,
+                    Genre: _model.Genre,
+                    Cin: _model.Cin,
+                    Nif: _model.Nif,
+                    Sigle: _model.Sigle,
+                    NumeroFiscal: _model.NumeroFiscal,
+                    TypeOrganisation: _model.TypeOrganisation
+                );
+
+                var apiResponse = await DemandeurService.CreateAsync(request);
+
+                if (apiResponse.Success)
+                {
+                    Snackbar.Add("Demandeur enregistré avec succès !", MudBlazor.Severity.Success);
+                }
+                else
+                {
+                    Snackbar.Add($"Erreur : {apiResponse.Message}", MudBlazor.Severity.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Erreur : {ex.Message}", MudBlazor.Severity.Error);
+            }
+        }
+    }
+
+    public class DemandeurValidator : AbstractValidator<DemandeurFormModel>
+    {
+        public DemandeurValidator()
+        {
+            RuleFor(x => x.Designation).NotEmpty().WithMessage("La désignation est requise.");
+            RuleFor(x => x.Adresse).NotEmpty().WithMessage("L'adresse est requise.");
+            RuleFor(x => x.Email).NotEmpty().EmailAddress().WithMessage("L'email n'est pas valide.");
+            RuleFor(x => x.Telephone).NotEmpty().WithMessage("Le téléphone est requis.");
+            RuleFor(x => x.MatriculeHabilitation).NotEmpty().WithMessage("Le matricule d'habilitation est requis.");
+
+            When(x => x.Type == TypePartenaire.Personne, () =>
+            {
+                RuleFor(x => x.Nom).NotEmpty().WithMessage("Le nom est requis.");
+                RuleFor(x => x.Prenom).NotEmpty().WithMessage("Le prénom est requis.");
+                RuleFor(x => x.DateNaissance).NotNull().WithMessage("La date de naissance est requise.");
+                RuleFor(x => x.LieuNaissance).NotEmpty().WithMessage("Lieu de naissance requis.");
+                RuleFor(x => x.Genre).NotNull().WithMessage("Le genre est requis.");
+            });
+
+            When(x => x.Type == TypePartenaire.Organisation, () =>
+            {
+                RuleFor(x => x.Sigle).NotEmpty().WithMessage("Le sigle est requis.");
+                RuleFor(x => x.TypeOrganisation).NotNull().WithMessage("Le type d'organisation est requis.");
+            });
+        }
+
+        public Func<object, string, Task<IEnumerable<string>>> ValidateValue => async (model, propertyName) =>
+        {
+            var result = await ValidateAsync(ValidationContext<DemandeurFormModel>.CreateWithOptions((DemandeurFormModel)model, x => x.IncludeProperties(propertyName)));
+            return result.IsValid ? Array.Empty<string>() : result.Errors.Select(e => e.ErrorMessage);
+        };
+    }
+
+#nullable restore
+}
+
+*@

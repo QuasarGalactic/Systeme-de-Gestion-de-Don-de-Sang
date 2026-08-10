@@ -1,0 +1,31 @@
+{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "http://localhost:5276/swagger/v1/swagger.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "SGDSApiClient",
+      "namespace": "SGDS.Client.Services.Api.Generated",
+      "generateClientInterfaces": true,
+      "clientInterfaceName": "ISGDSApiClient",
+      "generateDtoTypes": false,
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "generateExceptionClasses": true,
+      "jsonLibrary": "SystemTextJson",
+      "additionalNamespaceUsages": [
+        "SGDS.Shared.Features.CentrePrelevement.DTOs",
+        "SGDS.Shared.Features.CentrePrelevement.Requests",
+        "SGDS.Shared.Features.CroixRougeHaitienne.DTOs",
+        "SGDS.Shared.Features.CroixRougeHaitienne.Requests",
+        "SGDS.Shared.Common.Responses"
+      ],
+      "output": "Services/Api/Generated/SGDSApiClient.cs"
+    }
+  }
+}
+

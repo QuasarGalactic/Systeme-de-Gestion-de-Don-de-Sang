@@ -1,0 +1,33 @@
+
+{
+  "runtime": "Net80",
+  "documentGenerators": {
+    "assemblyToOpenApi": {
+      "assemblyPaths": [
+        "../../Server/SGDS.Server.API/bin/Debug/net10.0/SGDS.Server.API.dll"
+      ],
+      "referencePaths": [],
+      "isDocumentAnonymized": true,
+      "output": "wwwroot/swagger.json",
+      "outputType": "OpenApi3"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "clientBaseClass": null,
+      "configurationClass": null,
+      "generateClientInterfaces": true,
+      "clientBaseInterface": null,
+      "injectHttpClient": true,
+      "disposeHttpClient": true,
+      "protectedMethods": [],
+      "generateExceptionClass": "ApiException",
+      "exceptionClass": "ApiException",
+      "wrapDtoExceptions": true,
+      "useHttpClientFactory": false,
+      "serializerSettingType": "NewtonsoftJson",
+      "generateDtoTypes": true,
+      "generateClientInterfaces": true,
+      "output": "Services/ApiClient.cs"
+    }
+  }

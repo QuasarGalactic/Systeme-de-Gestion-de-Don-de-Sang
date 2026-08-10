@@ -1,0 +1,67 @@
+
+@page "/test-demande"
+@inject IDemandeService DemandeService
+@using SGDS.Client.Features.Demande.Services.Interface
+@using SGDS.Shared.Features.Demande.DTOs
+@using SGDS.Shared.Features.Demande.Requests
+
+<h3>Test de DemandeService</h3>
+
+<div class="mb-3">
+    <button class="btn btn-primary" @onclick="GetAllAsync">1. GetAllAsync</button>
+    <button class="btn btn-success" @onclick="CreateAsync">2. CreateAsync</button>
+</div>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+    <div class="alert alert-info">@statusMessage</div>
+}
+
+@if (demandes != null)
+{
+    <ul>
+        @foreach (var item in demandes)
+        {
+            <li>ID: @item.Id</li>
+        }
+    </ul>
+}
+
+@code {
+    private ICollection<DemandeDto>? demandes;
+    private string statusMessage = string.Empty;
+
+    private async Task GetAllAsync()
+    {
+        try
+        {
+            demandes = await DemandeService.GetAllAsync();
+            statusMessage = $"Succès : {demandes.Count} demande(s) récupérée(s).";
+        }
+        catch (Exception ex)
+        {
+            statusMessage = $"Erreur : {ex.Message}";
+        }
+    }
+
+    private async Task CreateAsync()
+    {
+        try
+        {
+            var request = new CreateDemandeRequest(
+                Guid.NewGuid(),
+                default,
+                1,
+                true
+            );
+
+            var newId = await DemandeService.CreateAsync(request);
+            statusMessage = $"Création réussie ! Nouvel ID : {newId}";
+            await GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            statusMessage = $"Erreur lors de la création : {ex.Message}";
+        }
+    }
+}

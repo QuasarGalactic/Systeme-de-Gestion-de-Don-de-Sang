@@ -1,0 +1,71 @@
+
+.pnst-drawer[b-g69xkk4uxt] {
+
+    background: #FFFFFF;
+
+}
+
+
+.pnst-header[b-g69xkk4uxt] {
+
+    background: linear-gradient(
+        135deg,
+        #D71920,
+        #A50F1B
+    );
+
+    color:white;
+
+    height:180px;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+
+.user-card[b-g69xkk4uxt] {
+
+    border-radius:16px;
+
+    background:#FDECEC;
+
+}
+
+
+
+[b-g69xkk4uxt] .mud-nav-link {
+
+    border-radius:12px;
+
+    margin-bottom:6px;
+
+}
+
+
+
+[b-g69xkk4uxt] .mud-nav-link:hover {
+
+    background:#FDECEC;
+
+}
+
+
+
+[b-g69xkk4uxt] .mud-nav-link.active {
+
+    background:#D71920;
+
+    color:white;
+
+}
+
+
+
+[b-g69xkk4uxt] .mud-nav-link.active .mud-icon-root {
+
+    color:white;
+
+}

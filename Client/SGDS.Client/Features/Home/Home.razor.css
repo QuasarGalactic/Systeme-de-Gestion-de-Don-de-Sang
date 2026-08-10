@@ -1,0 +1,90 @@
+/* --- SECTION 1: HOME PAGE (Pleine page) --- */
+.home-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff5f5, #ffeaea);
+    padding: 1rem;
+}
+
+.home-content {
+    width: 100%;
+    max-width: 380px;
+    padding: 35px 25px;
+}
+
+::deep .mud-avatar {
+    box-shadow: 0 8px 20px rgba(215, 25, 32, 0.2);
+}
+
+.title {
+    margin-top: 10px;
+    font-weight: 800;
+    color: #7F181B;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* --- SECTION 2: BOUTONS --- */
+::deep .action-button {
+    height: 48px;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    transition: transform 0.3s ease !important;
+}
+
+::deep .action-button:hover {
+    transform: translateY(-3px);
+}
+
+::deep .demand-button {
+    color: #7F181B !important;
+    border: 2px solid #7F181B !important;
+}
+
+::deep .demand-button:hover {
+    background: #7F181B !important;
+    color: white !important;
+}
+
+/* --- SECTION 3: DASHBOARD (Statistiques & Services) --- */
+.dashboard-container {
+    margin-top: 60px;
+    padding-bottom: 50px;
+}
+
+.section-title {
+    font-weight: 800;
+    color: #7F181B
+}
+
+.dashboard-card {
+    height: 100%;
+    text-align: center;
+    border-radius: 18px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-value {
+    margin-top: 12px;
+    font-weight: 800;
+    color:  #7F181B;
+}
+
+/* --- SECTION 4: RESPONSIVE --- */
+@media(max-width: 600px) {
+    .home-content { padding: 25px 15px; }
+    .action-grid { margin-top: 55px; }
+    ::deep .action-button { height: 44px; font-size: 0.85rem; }
+}

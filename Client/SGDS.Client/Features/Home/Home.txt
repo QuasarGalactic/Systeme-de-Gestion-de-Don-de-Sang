@@ -1,0 +1,101 @@
+
+@page "/"
+@inject NavigationManager NavigationManager
+
+
+<MudContainer MaxWidth="MaxWidth.Small"
+              Class="home-container">
+
+
+    <MudStack AlignItems="AlignItems.Center"
+              Justify="Justify.Center"
+              Class="home-content">
+
+
+        <MudAvatar Size="Size.Large"
+                   Color="Color.Error"
+                   Class="mb-6">
+
+            <MudIcon Icon="@Icons.Material.Filled.Bloodtype"
+                     Size="Size.Large" />
+
+        </MudAvatar>
+
+
+
+        <MudText Typo="Typo.h3"
+                 Align="Align.Center"
+                 Class="title">
+
+            PNST
+
+        </MudText>
+
+
+
+        <MudText Typo="Typo.subtitle1"
+                 Align="Align.Center"
+                 Class="subtitle">
+
+            Programme National de Sécurité Transfusionnelle
+
+        </MudText>
+
+
+
+
+        <MudGrid Class="action-grid">
+
+
+            <MudItem xs="6">
+
+
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Error"
+                           Size="Size.Medium"
+                           FullWidth="true"
+                           Class="action-button"
+                           aria-label="Faire un don de sang"
+                           StartIcon="@Icons.Material.Filled.Bloodtype"
+                           OnClick="@(() => NavigationManager.NavigateTo("/don"))">
+
+                    Devenir donneur
+
+                </MudButton>
+
+
+            </MudItem>
+
+
+
+
+
+            <MudItem xs="6">
+
+
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Error"
+                           Size="Size.Medium"
+                           FullWidth="true"
+                           Class="action-button demand-button"
+                           aria-label="Faire une demande de sang"
+                           StartIcon="@Icons.Material.Filled.LocalHospital"
+                           OnClick="@(() => NavigationManager.NavigateTo("/demande"))">
+
+                    Demander du sang
+
+                </MudButton>
+
+
+            </MudItem>
+
+
+
+        </MudGrid>
+
+
+    </MudStack>
+
+
+</MudContainer>
+

@@ -1,0 +1,66 @@
+
+namespace SGDS.Client.BaseServices;
+
+using MudBlazor;
+
+using SGDS.Client.Services.Api.Generated;
+
+public interface IBaseService<TEntity, TCreateRequest, TUpdateRequest> 
+    where TEntity : class
+{
+    Task<ICollection<TEntity>> GetAllAsync();
+    Task<TEntity> GetByIdAsync(int id);
+    Task CreateAsync(TCreateRequest request);
+    Task UpdateAsync(int id, TUpdateRequest request);
+    Task DeleteAsync(int id);
+    
+    Task<string> GetQrCodeAsync(int id);
+    Task<byte[]> GetBarcodeAsync(int id);
+    Task<byte[]> GetPdfReportAsync(int id);
+    Task SaveSignatureAsync(int id, string signatureBase64);
+    Task<bool> VerifyBiometricAsync(int id, string biometricData);
+}
+
+public abstract class BaseService<TEntity, TCreateRequest, TUpdateRequest> : IBaseService<TEntity, TCreateRequest, TUpdateRequest>
+    where TEntity : class
+{
+    protected readonly ISGDSApiClient _apiClient;
+
+    protected BaseService(ISGDSApiClient apiClient)
+    {
+        _apiClient = apiClient;
+    }
+
+    public abstract Task<ICollection<TEntity>> GetAllAsync();
+    public abstract Task<TEntity> GetByIdAsync(int id);
+    public abstract Task CreateAsync(TCreateRequest request);
+    public abstract Task UpdateAsync(int id, TUpdateRequest request);
+    public abstract Task DeleteAsync(int id);
+    public abstract Task<string> GetQrCodeAsync(int id);
+    public abstract Task<byte[]> GetBarcodeAsync(int id);
+    public abstract Task<byte[]> GetPdfReportAsync(int id);
+    public abstract Task SaveSignatureAsync(int id, string signatureBase64);
+    public abstract Task<bool> VerifyBiometricAsync(int id, string biometricData);
+
+    protected async Task<GridData<TEntity>> GetPagedDataAsync(
+        IEnumerable<TEntity> source, 
+        GridState<TEntity> state, 
+        string searchString, 
+        Func<TEntity, string, bool> searchPredicate)
+    {
+        var list = source.ToList();
+
+        var filtered = string.IsNullOrWhiteSpace(searchString) 
+            ? list 
+            : list.Where(x => searchPredicate(x, searchString)).ToList();
+
+        var totalItems = filtered.Count;
+        var pagedData = filtered.Skip(state.Page * state.PageSize).Take(state.PageSize).ToArray();
+
+        return new GridData<TEntity>
+        {
+            Items = pagedData,
+            TotalItems = totalItems
+        };
+    }
+}

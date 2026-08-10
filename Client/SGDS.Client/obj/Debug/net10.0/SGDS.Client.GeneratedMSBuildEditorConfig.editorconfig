@@ -1,0 +1,185 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.VerifyReferenceTrimCompatibility = 
+build_property.VerifyReferenceAotCompatibility = 
+build_property.MudDebugAnalyzer = 
+build_property.MudAllowedAttributePattern = 
+build_property.MudAllowedAttributeList = 
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = SGDS.Client
+build_property.RootNamespace = SGDS.Client
+build_property.ProjectDir = /home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/CentrePrelevement/Pages/CentreDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvQ2VudHJlUHJlbGV2ZW1lbnQvUGFnZXMvQ2VudHJlRGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/CentrePrelevement/Pages/CentreList.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvQ2VudHJlUHJlbGV2ZW1lbnQvUGFnZXMvQ2VudHJlTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/CroixRougeHaitienne/Pages/Centres.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvQ3JvaXhSb3VnZUhhaXRpZW5uZS9QYWdlcy9DZW50cmVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/CroixRougeHaitienne/Pages/CroixRougeDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvQ3JvaXhSb3VnZUhhaXRpZW5uZS9QYWdlcy9Dcm9peFJvdWdlRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Dashboard/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGFzaGJvYXJkL0Rhc2hib2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Dashboard/DashboardDemandeGrid.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGFzaGJvYXJkL0Rhc2hib2FyZERlbWFuZGVHcmlkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Components/DemandeForm.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9Db21wb25lbnRzL0RlbWFuZGVGb3JtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Components/DemandeTable.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9Db21wb25lbnRzL0RlbWFuZGVUYWJsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9DcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/Demande.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9EZW1hbmRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/DemandeCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9EZW1hbmRlQ3JlYXRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/DemandeDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9EZW1hbmRlRGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/DemandeList.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9EZW1hbmRlTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/Details.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9EZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9FZGl0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9JbmRleC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/ListeDemande.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9MaXN0ZURlbWFuZGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demande/Pages/TestDemande.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZS9QYWdlcy9UZXN0RGVtYW5kZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Components/DemandeurForm.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL0NvbXBvbmVudHMvRGVtYW5kZXVyRm9ybS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Components/DemandeurTable.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL0NvbXBvbmVudHMvRGVtYW5kZXVyVGFibGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/CreateDemandeurForm.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0NyZWF0ZURlbWFuZGV1ckZvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/Demandeur.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0RlbWFuZGV1ci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/DemandeurDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0RlbWFuZGV1ckRldGFpbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/DemandeurList.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0RlbWFuZGV1ckxpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/Details.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0RldGFpbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0VkaXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0luZGV4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Demandeur/Pages/ListeDemandeur.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvRGVtYW5kZXVyL1BhZ2VzL0xpc3RlRGVtYW5kZXVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Partenaire/Pages/PartenaireDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvUGFydGVuYWlyZS9QYWdlcy9QYXJ0ZW5haXJlRGV0YWlscy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Partenaire/Pages/PartenaireList.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvUGFydGVuYWlyZS9QYWdlcy9QYXJ0ZW5haXJlTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Shared/NotFound.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvU2hhcmVkL05vdEZvdW5kLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Test/Api-test.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvVGVzdC9BcGktdGVzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Test/MudTest.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvVGVzdC9NdWRUZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Features/Home/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXMvSG9tZS9Ib21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-n53zqj1irj
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L01haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-dei3lshmt6
+
+[/home/poseidon/All_.NET_Projects/SGDS/Client/SGDS.Client/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L05hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-g69xkk4uxt

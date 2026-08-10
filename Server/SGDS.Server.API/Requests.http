@@ -1,0 +1,10 @@
+
+@baseUrl = https://localhost:5276
+@contentType = application/json
+@demandeId = 00000000-0000-0000-0000-000000000000
+
+### 1. Récupérer toutes les demandes
+
+###
+GET {{baseUrl}}/api/demande
+Accept: application/json
