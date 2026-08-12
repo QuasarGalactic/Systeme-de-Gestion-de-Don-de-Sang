@@ -1,3 +1,4 @@
+
 namespace SGDS.Shared.Features.Organisation.DTOs;
 
 using SGDS.Shared.Features.Partenaire.DTOs;

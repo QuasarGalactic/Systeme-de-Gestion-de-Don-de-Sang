@@ -1,3 +1,4 @@
+
 namespace SGDS.Shared.Features.AnalyseMedicale.Requests;
 
 using System;

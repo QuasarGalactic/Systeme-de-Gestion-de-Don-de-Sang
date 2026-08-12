@@ -4,10 +4,9 @@ namespace SGDS.Server.Application;
 using System.Reflection;
 using FluentValidation;
 using MediatR;
-using Mapster;
 using Microsoft.Extensions.DependencyInjection;
+using SGDS.Server.Application.Extensions;
 using SGDS.Server.Application.Features.Common;
-using SGDS.Server.Application.Behaviors;
 using SGDS.Server.Domain.Identite.Entities;
 using SGDS.Shared.Features.Partenaire.Requests;
 using SGDS.Shared.Features.Partenaire.DTOs;
@@ -21,47 +20,16 @@ public static class DependencyInjection
     {
         var assembly = Assembly.GetExecutingAssembly();
 
-        // =====================================================
-        // CONFIGURATION MAPSTER (SANS MAPPING)
-        // =====================================================
-        TypeAdapterConfig.GlobalSettings.Default.ShallowCopyForSameType(true);
+        // 1. Initialisation unique et générique de Mapster pour le Domain
+        MapsterExtensions.ConfigureGenericDomainMapping();
 
-        // ✅ AUTORISER L'ACCÈS AUX CONSTRUCTEURS ET SETTERS PROTECTED / PRIVATE
-        TypeAdapterConfig.GlobalSettings.Default.EnableNonPublicMembers(true);
-
-
-        // =====================================================
-        // MEDIATR
-        // =====================================================
-        services.AddMediatR(cfg =>
-        {
-            cfg.RegisterServicesFromAssembly(assembly);
-        });
-
-
-        // =====================================================
-        // FLUENT VALIDATION
-        // =====================================================
+        // 2. MediatR & FluentValidation
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(assembly));
         services.AddValidatorsFromAssembly(assembly);
 
-
-        // =====================================================
-        // GENERIC CRUD
-        // =====================================================
-        services.AddGenericCrudFor<
-            Partenaire,
-            Guid,
-            CreatePartenaireRequest,
-            UpdatePartenaireRequest,
-            PartenaireDto>();
-
-        services.AddGenericCrudFor<
-            Personne, 
-            Guid, 
-            CreatePersonneRequest, 
-            UpdatePersonneRequest, 
-            PersonneDto>();
-
+        // 3. Enregistrement générique des Handlers CRUD
+        services.AddGenericCrudFor<Partenaire, Guid, CreatePartenaireRequest, UpdatePartenaireRequest, PartenaireDto>();
+        services.AddGenericCrudFor<Personne, Guid, CreatePersonneRequest, UpdatePersonneRequest, PersonneDto>();
 
         return services;
     }

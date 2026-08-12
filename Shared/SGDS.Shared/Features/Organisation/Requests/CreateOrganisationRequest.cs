@@ -1,3 +1,4 @@
+
 namespace SGDS.Shared.Features.Organisation.Requests;
 
 using SGDS.Shared.Features.Partenaire.Requests;

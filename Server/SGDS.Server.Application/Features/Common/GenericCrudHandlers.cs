@@ -32,12 +32,13 @@ public static class GenericCrudHandlers<TEntity, TKey, TCreateDto, TUpdateDto, T
             CreateCommand<TEntity, TCreateDto, TResponseDto> request,
             CancellationToken cancellationToken)
         {
-            var entity = request.Dto.Adapt<TEntity>();
+            // Passe GlobalSettings pour instancier via les constructeurs/setters non-publics
+            var entity = request.Dto.Adapt<TEntity>(TypeAdapterConfig.GlobalSettings);
 
             await _repository.AddAsync(entity, cancellationToken);
             await _repository.SaveChangesAsync(cancellationToken);
 
-            return entity.Adapt<TResponseDto>();
+            return entity.Adapt<TResponseDto>(TypeAdapterConfig.GlobalSettings);
         }
     }
 
@@ -65,7 +66,7 @@ public static class GenericCrudHandlers<TEntity, TKey, TCreateDto, TUpdateDto, T
             if (entity == null)
                 return default;
 
-            return entity.Adapt<TResponseDto>();
+            return entity.Adapt<TResponseDto>(TypeAdapterConfig.GlobalSettings);
         }
     }
 
@@ -90,7 +91,7 @@ public static class GenericCrudHandlers<TEntity, TKey, TCreateDto, TUpdateDto, T
         {
             var entities = await _repository.GetAllAsync(cancellationToken);
 
-            return entities.Adapt<IEnumerable<TResponseDto>>();
+            return entities.Adapt<IEnumerable<TResponseDto>>(TypeAdapterConfig.GlobalSettings);
         }
     }
 
@@ -118,7 +119,8 @@ public static class GenericCrudHandlers<TEntity, TKey, TCreateDto, TUpdateDto, T
             if (entity == null)
                 return false;
 
-            request.Dto.Adapt(entity);
+            // Met à jour l'entité existante sans appeler de constructeur
+            request.Dto.Adapt(entity, TypeAdapterConfig.GlobalSettings);
 
             await _repository.UpdateAsync(entity, cancellationToken);
             await _repository.SaveChangesAsync(cancellationToken);

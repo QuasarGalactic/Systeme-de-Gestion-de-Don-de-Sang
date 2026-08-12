@@ -1,3 +1,4 @@
+
 namespace SGDS.Shared.Features.CroixRougeHaitienne.Requests;
 
 public record UpdateCroixRougeHaitienneRequest

@@ -23,7 +23,7 @@ public class Donneur : BaseEntity
     public IReadOnlyCollection<DonDeSang> HistoriqueDonDeSang => _historiqueDonDeSang.AsReadOnly();
 
     // Constructeur privé requis par EF Core
-    private Donneur() : base() { }
+    protected Donneur() : base() { }
 
     /// <summary>
     /// Factory Method pour créer le rôle Donneur et l'associer à un Partenaire (Personne ou Organisation).

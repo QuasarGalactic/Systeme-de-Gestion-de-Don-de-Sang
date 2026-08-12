@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SGDS.Server.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc1358a0750e1305ad4a5785e1a928f98cc374aa")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9a0fab1aead12541e9889a44e6e9564dbe4bd8d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("SGDS.Server.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SGDS.Server.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -110,4 +110,6 @@ public class Partenaire : BaseEntity
         EstActif = estActif;
         EnregistrerModification(auteur);
     }
+
+    
 }
